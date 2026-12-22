@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moments by Maddy | Newborn, Maternity &amp; Family Photography — Pickering, Durham &amp; GTA</title>
+  <meta
+    name="description"
+    content="Editorial sunlit studio and golden-hour Newborn, Maternity, Milestone Cake Smash, and Family photography by Maathury (Maddy) Ratneswaran in Pickering, serving Durham Region &amp; the Greater Toronto Area."
+  />
+  <meta name="theme-color" content="#FAF8F5" />
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Moments by Maddy — Newborn, Maternity &amp; Family Photography" />
+  <meta
+    property="og:description"
+    content="Timeless, light-filled studio &amp; golden-hour photography in Pickering, Durham Region &amp; the GTA by Maathury (Maddy) Ratneswaran."
+  />
+  <meta property="og:image" content="./assets/images/hero-bw-family.webp" />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Custom Branded Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Expressive Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+  <noscript>
+    <style>
+      .aperture-curtain { display: none !important; }
+      .hero__title-inner, .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <!-- Structured Data: Local PhotographyBusiness SEO for Pickering, Durham Region & GTA -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "PhotographyBusiness",
+      "name": "Moments by Maddy",
+      "description": "Sunlit studio and golden-hour Newborn, Maternity, First Birthday Cake Smash, and Family portrait studio by Maathury (Maddy) Ratneswaran in Pickering, Ontario.",
+      "url": "https://www.momentsbymaddy.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "Maathury Ratneswaran",
+        "alternateName": "Maddy"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pickering",
+        "addressRegion": "ON",
+        "addressCountry": "CA"
+      },
+      "areaServed": [
+        "Pickering",
+        "Ajax",
+        "Whitby",
+        "Oshawa",
+        "Durham Region",
+        "Scarborough",
+        "Markham",
+        "Toronto",
+        "Greater Toronto Area"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/momentsbymaddy.to",
+        "https://www.facebook.com/profile.php?id=61562700273545"
+      ],
+      "priceRange": "$$"
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle Organic Film Grain Canvas -->
+  <canvas id="ambient-grain-canvas" class="ambient-grain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Sunlit Aperture Curtain (fast, click-to-skip, reduced-motion aware) -->
+  <div id="aperture-curtain" class="aperture-curtain" role="presentation" aria-hidden="true">
+    <div class="aperture-curtain__glow"></div>
+    <div class="aperture-curtain__center">
+      <svg class="aperture-curtain__iris" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="32" cy="32" r="28" opacity="0.45" />
+        <circle cx="32" cy="32" r="19" />
+        <path d="M32 4 L40 20 M60 32 L44 40 M32 60 L24 44 M4 32 L20 24" opacity="0.65" />
+        <path d="M12 12 L27 21 M52 12 L43 27 M52 52 L37 43 M12 52 L21 37" opacity="0.45" />
+      </svg>
+      <p class="aperture-curtain__wordmark">Moments by Maddy</p>
+      <p class="aperture-curtain__sub">Pickering &middot; Durham Region &middot; GTA</p>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand-mark" id="brand-home-link" aria-label="Moments by Maddy — Home">
+        <span class="brand-mark__name">Moments by Maddy</span>
+        <span class="brand-mark__loc">Pickering &middot; Durham &middot; GTA</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#portfolio" class="primary-nav__link">Portfolio</a>
+        <a href="#experience" class="primary-nav__link">Studio Experience</a>
+        <a href="#investment" class="primary-nav__link">Session Planner</a>
+        <a href="#about" class="primary-nav__link">Meet Maddy</a>
+        <a href="#journal" class="primary-nav__link">Journal</a>
+        <a href="#faq" class="primary-nav__link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-header-book"
+          class="btn btn--primary header-cta"
+          data-open-booking
+        >
+          Inquire <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+          <span class="menu-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Linen Menu Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__top">
+      <span class="brand-mark">
+        <span class="brand-mark__name">Moments by Maddy</span>
+        <span class="brand-mark__loc">Pickering &middot; Durham &middot; GTA</span>
+      </span>
+      <button type="button" id="mobile-drawer-close" class="mobile-drawer__close" aria-label="Close navigation menu">
+        Close &times;
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile Primary Navigation">
+      <a href="#portfolio" class="mobile-drawer__link" data-mobile-nav-link>Portfolio <span>01</span></a>
+      <a href="#experience" class="mobile-drawer__link" data-mobile-nav-link>Studio Experience <span>02</span></a>
+      <a href="#investment" class="mobile-drawer__link" data-mobile-nav-link>Session Planner <span>03</span></a>
+      <a href="#about" class="mobile-drawer__link" data-mobile-nav-link>Meet Maddy <span>04</span></a>
+      <a href="#love-notes" class="mobile-drawer__link" data-mobile-nav-link>Client Love <span>05</span></a>
+      <a href="#journal" class="mobile-drawer__link" data-mobile-nav-link>Journal &amp; Prep <span>06</span></a>
+      <a href="#faq" class="mobile-drawer__link" data-mobile-nav-link>FAQ <span>07</span></a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <button type="button" id="btn-mobile-drawer-book" class="btn btn--primary" data-open-booking>
+        Book Your Session <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+      <p class="mobile-drawer__meta">
+        Pickering, Ontario &middot; Serving Durham Region &amp; the GTA &middot;
+        <a href="https://www.instagram.com/momentsbymaddy.to" target="_blank" rel="noopener noreferrer">@MomentsByMaddy.TO</a>
+      </p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         1. KINETIC EDITORIAL HERO
+         ==================================================================== -->
+    <section id="hero" class="hero">
+      <div class="hero__wainscoting" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Pickering, Ontario &middot; Durham Region &amp; GTA</p>
+
+            <h1 class="hero__title">
+              <span class="hero__title-line"><span class="hero__title-inner">Fleeting beginnings,</span></span>
+              <span class="hero__title-line"><span class="hero__title-inner">preserved in <em>quiet</em></span></span>
+              <span class="hero__title-line"><span class="hero__title-inner">natural light.</span></span>
+            </h1>
+
+            <p class="hero__subtitle">
+              Sunlit all-white studio and golden-hour Newborn, Maternity, First Birthday Cake Smash, and Family portraits crafted by Maathury (&ldquo;Maddy&rdquo;) Ratneswaran&mdash;made to feel calm, unhurried, and heirloom-worthy for generations.
+            </p>
+
+            <div class="hero__actions">
+              <button type="button" id="btn-hero-book" class="btn btn--primary" data-open-booking>
+                Reserve Your Date <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="#portfolio" id="btn-hero-explore" class="btn btn--secondary">
+                Explore Portfolio
+              </a>
+            </div>
+
+            <!-- Interactive Hero Chapter Switcher -->
+            <div class="hero-chapters" role="tablist" aria-label="Featured portfolio chapters">
+              <button
+                type="button"
+                id="hero-chapter-0"
+                class="hero-chapter is-active"
+                role="tab"
+                aria-selected="true"
+                data-hero-chapter="0"
+              >
+                <span class="hero-chapter__num">01 / Timeless B&amp;W</span>
+                <span class="hero-chapter__label">Motherhood &amp; Family</span>
+              </button>
+              <button
+                type="button"
+                id="hero-chapter-1"
+                class="hero-chapter"
+                role="tab"
+                aria-selected="false"
+                data-hero-chapter="1"
+              >
+                <span class="hero-chapter__num">02 / Sunlit Studio</span>
+                <span class="hero-chapter__label">All-White Pickering</span>
+              </button>
+              <button
+                type="button"
+                id="hero-chapter-2"
+                class="hero-chapter"
+                role="tab"
+                aria-selected="false"
+                data-hero-chapter="2"
+              >
+                <span class="hero-chapter__num">03 / Golden Hour</span>
+                <span class="hero-chapter__label">Scarborough Bluffs</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual-Depth Editorial Visual Stage -->
+          <div class="hero__stage" id="hero-parallax-stage">
+            <div class="hero-frame-primary">
+              <div class="hero-frame-primary__viewport">
+                <img
+                  src="./assets/images/hero-bw-family.webp"
+                  alt="Film-grain black and white portrait of Maddy smiling nose-to-nose with her son and daughter on a studio bench"
+                  class="hero-frame-primary__img is-active"
+                  width="1000"
+                  height="667"
+                  data-hero-primary="0"
+                  fetchpriority="high"
+                />
+                <img
+                  src="./assets/images/family-couch.webp"
+                  alt="Sunlit all-white Pickering studio family portrait dressed in ivory on a cream bouclé couch"
+                  class="hero-frame-primary__img"
+                  width="1000"
+                  height="667"
+                  data-hero-primary="1"
+                  loading="lazy"
+                />
+                <img
+                  src="./assets/images/mat-bluffs-sunset.webp"
+                  alt="Golden-hour maternity shoreline walk at Scarborough Bluffs with expecting parents and their dog"
+                  class="hero-frame-primary__img"
+                  width="1000"
+                  height="667"
+                  data-hero-primary="2"
+                  loading="lazy"
+                />
+              </div>
+              <div id="hero-primary-caption" class="hero-frame-primary__caption">
+                No. 01 &mdash; Maddy &amp; Her Two Kids &middot; Editorial B&amp;W
+              </div>
+            </div>
+
+            <div class="hero-frame-secondary" id="hero-secondary-card">
+              <div class="hero-frame-secondary__viewport">
+                <img
+                  src="./assets/images/detail-hand-ring.webp"
+                  alt="Close-up of a newborn baby's tiny hand gently holding a parent's finger"
+                  class="hero-frame-secondary__img is-active"
+                  width="1000"
+                  height="1400"
+                  data-hero-secondary="0"
+                />
+                <img
+                  src="./assets/images/nb-cherry-blossom.webp"
+                  alt="Swaddled newborn framed with delicate pink cherry blossom branches on pure white"
+                  class="hero-frame-secondary__img"
+                  width="1000"
+                  height="1400"
+                  data-hero-secondary="1"
+                  loading="lazy"
+                />
+                <img
+                  src="./assets/images/mat-beach-bouquet.webp"
+                  alt="Expecting mother in ribbed white dress holding wildflower bouquet at sunset on Lake Ontario"
+                  class="hero-frame-secondary__img"
+                  width="1000"
+                  height="1500"
+                  data-hero-secondary="2"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__meta-strip">
+          <span><strong>Specialties:</strong> Newborn &middot; Maternity &middot; Cake Smash &middot; Family</span>
+          <span><strong>Studio:</strong> Private Natural-Light Wainscoting Space, Pickering ON</span>
+          <span><strong>Gear:</strong> Canon EOS R6 Mark II</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. SIGNATURE 35MM DARKROOM CONTACT SHEET FILMSTRIP
+         ==================================================================== -->
+    <section id="filmstrip" class="filmstrip-section" aria-label="Curated 35mm Filmstrip Showcase">
+      <div class="container">
+        <div class="filmstrip-header">
+          <div>
+            <p class="eyebrow eyebrow--on-dark">Contact Sheet &middot; Selected Frames</p>
+            <h2 class="display-heading">A quiet roll of <em>lived-in</em> grace.</h2>
+          </div>
+          <div class="filmstrip-controls">
+            <span class="filmstrip-hint">Drag, swipe, or click any frame</span>
+            <button
+              type="button"
+              id="filmstrip-prev"
+              class="icon-circle-btn"
+              aria-label="Scroll filmstrip left"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              id="filmstrip-next"
+              class="icon-circle-btn"
+              aria-label="Scroll filmstrip right"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filmstrip-rail">
+        <div class="filmstrip-sprockets" aria-hidden="true"></div>
+        <div id="filmstrip-track" class="filmstrip-track" tabindex="0" aria-label="Draggable 35mm photography reel">
+          <!-- Populated cleanly from portfolio data in scripts/main.js -->
+        </div>
+        <div class="filmstrip-sprockets filmstrip-sprockets--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. FILTERABLE EDITORIAL PORTFOLIO GALLERY
+         ==================================================================== -->
+    <section id="portfolio" class="portfolio-section">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <p class="eyebrow">The Portfolio</p>
+            <h2 class="display-heading section-heading">Every season of <em>growing</em> together.</h2>
+          </div>
+          <p class="section-lead">
+            Explore dedicated collections for Newborn, Maternity, Milestones &amp; Cake Smash, and Family portraits&mdash;each photographed with luminous skin tones, timeless neutral styling, and unhurried care.
+          </p>
+        </div>
+
+        <div class="portfolio-filters" role="tablist" aria-label="Filter portfolio by session type">
+          <button type="button" id="filter-all" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+            All Stories <span class="filter-tab__count" data-count="all"></span>
+          </button>
+          <button type="button" id="filter-newborn" class="filter-tab" role="tab" aria-selected="false" data-filter="newborn">
+            Newborn <span class="filter-tab__count" data-count="newborn"></span>
+          </button>
+          <button type="button" id="filter-maternity" class="filter-tab" role="tab" aria-selected="false" data-filter="maternity">
+            Maternity <span class="filter-tab__count" data-count="maternity"></span>
+          </button>
+          <button type="button" id="filter-milestones" class="filter-tab" role="tab" aria-selected="false" data-filter="milestones">
+            Milestones &amp; Cake Smash <span class="filter-tab__count" data-count="milestones"></span>
+          </button>
+          <button type="button" id="filter-family" class="filter-tab" role="tab" aria-selected="false" data-filter="family">
+            Family <span class="filter-tab__count" data-count="family"></span>
+          </button>
+        </div>
+
+        <div id="portfolio-grid" class="portfolio-grid" aria-live="polite">
+          <!-- Populated from curated portfolio catalog in scripts/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. THE STUDIO EXPERIENCE — KINETIC TIMELINE & LIGHT EXPLORER
+         ==================================================================== -->
+    <section id="experience" class="experience-section">
+      <div class="container">
+        <div class="experience-layout">
+          <div>
+            <p class="eyebrow">The Studio Experience</p>
+            <h2 class="display-heading section-heading">Unhurried from the first hello to <em>framed heirlooms</em>.</h2>
+            <p class="section-lead">
+              As a mom of two, Maddy designed every touchpoint to take the stress off your shoulders&mdash;warm studio temperatures for sleepy newborns, gentle direction for camera-shy partners, and timeless neutral wardrobe guidance.
+            </p>
+
+            <div class="timeline-wrap" id="experience-timeline">
+              <svg class="timeline-svg" viewBox="0 0 28 500" preserveAspectRatio="none" aria-hidden="true">
+                <path class="timeline-svg__track" d="M14 0 C14 140, 14 360, 14 500" />
+                <path id="timeline-svg-progress" class="timeline-svg__progress" d="M14 0 C14 140, 14 360, 14 500" />
+              </svg>
+
+              <ol class="timeline-steps">
+                <li class="timeline-step is-active" data-timeline-step>
+                  <span class="timeline-step__dot" aria-hidden="true"></span>
+                  <span class="timeline-step__num">Chapter 01 &middot; Reserve</span>
+                  <h3 class="timeline-step__title">Pencil In Your Due Date or Season</h3>
+                  <p class="timeline-step__desc">
+                    Reach out during your second trimester for Maternity or Newborn dates, or 6&ndash;8 weeks ahead for First Birthdays and golden-hour family evenings. Maddy keeps flexible newborn arrival windows so there is never pressure around delivery day.
+                  </p>
+                </li>
+                <li class="timeline-step" data-timeline-step>
+                  <span class="timeline-step__dot" aria-hidden="true"></span>
+                  <span class="timeline-step__num">Chapter 02 &middot; Prepare</span>
+                  <h3 class="timeline-step__title">Wardrobe &amp; Calm Prep Guidance</h3>
+                  <p class="timeline-step__desc">
+                    Receive a curated neutral styling guide built around crisp white, ivory, cream knits, and soft oatmeal linen so your images feel cohesive on any wall&mdash;plus practical feeding, warmth, and nap-timing checklists.
+                  </p>
+                </li>
+                <li class="timeline-step" data-timeline-step>
+                  <span class="timeline-step__dot" aria-hidden="true"></span>
+                  <span class="timeline-step__num">Chapter 03 &middot; Create</span>
+                  <h3 class="timeline-step__title">Baby-Led, Sunlit Session Time</h3>
+                  <p class="timeline-step__desc">
+                    Step into Maddy&rsquo;s sunlit all-white wainscoting studio in Pickering with its cream bouclé sofa and heirloom wraps, or meet along the Scarborough Bluffs shoreline as the sun softens over Lake Ontario. Feeding breaks, toddler giggles, and messy cake hands are always welcomed.
+                  </p>
+                </li>
+                <li class="timeline-step" data-timeline-step>
+                  <span class="timeline-step__dot" aria-hidden="true"></span>
+                  <span class="timeline-step__num">Chapter 04 &middot; Keep</span>
+                  <h3 class="timeline-step__title">Hand-Edited Gallery &amp; Archival Prints</h3>
+                  <p class="timeline-step__desc">
+                    Every selected photograph is lovingly hand-retouched for natural, luminous skin tones and delivered in a private high-resolution online gallery&mdash;ready to download, share with grandparents, and preserve in linen albums.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Interactive Light & Atmosphere Mood Explorer -->
+          <aside class="mood-explorer reveal" aria-label="Interactive Light and Atmosphere Explorer">
+            <div class="mood-explorer__header">
+              <h3 class="mood-explorer__title">Light &amp; Atmosphere</h3>
+              <span class="eyebrow" style="margin:0;">Interactive Guide</span>
+            </div>
+
+            <div class="mood-tabs" role="tablist" aria-label="Choose session lighting style">
+              <button
+                type="button"
+                id="mood-studio"
+                class="mood-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-mood="studio"
+              >
+                White Studio
+              </button>
+              <button
+                type="button"
+                id="mood-bluffs"
+                class="mood-tab"
+                role="tab"
+                aria-selected="false"
+                data-mood="bluffs"
+              >
+                Golden Hour
+              </button>
+              <button
+                type="button"
+                id="mood-bw"
+                class="mood-tab"
+                role="tab"
+                aria-selected="false"
+                data-mood="bw"
+              >
+                Editorial B&amp;W
+              </button>
+            </div>
+
+            <div class="mood-stage">
+              <img
+                id="mood-stage-img"
+                src="./assets/images/family-couch.webp"
+                alt="Sunlit all-white studio atmosphere with wainscoting molding and cream bouclé sofa"
+                class="mood-stage__img"
+                width="1000"
+                height="667"
+              />
+            </div>
+
+            <div class="mood-details">
+              <p id="mood-quote" class="mood-details__quote">
+                &ldquo;Soft morning light pouring across architectural white wainscoting and warm bouclé textures&mdash;pure, bright, and seasonless.&rdquo;
+              </p>
+
+              <div class="mood-details__grid">
+                <div>
+                  <span class="mood-spec__label">Best For</span>
+                  <span id="mood-best-for" class="mood-spec__val">Newborn, Cake Smash &amp; Indoor Maternity</span>
+                </div>
+                <div>
+                  <span class="mood-spec__label">Ideal Timing</span>
+                  <span id="mood-timing" class="mood-spec__val">10:00 AM &ndash; 2:00 PM (Year-Round)</span>
+                </div>
+              </div>
+
+              <div class="wardrobe-swatches">
+                <span>Suggested palette:</span>
+                <span id="mood-swatches" class="swatch-dots" aria-label="Recommended wardrobe color swatches">
+                  <span class="swatch-dot" style="background:#FFFFFF;" title="Pure White"></span>
+                  <span class="swatch-dot" style="background:#F4EFE6;" title="Ivory Cream"></span>
+                  <span class="swatch-dot" style="background:#E2D6C5;" title="Oatmeal Linen"></span>
+                  <span class="swatch-dot" style="background:#D8B2AC;" title="Soft Blush"></span>
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. INTERACTIVE SESSION PLANNER & INVESTMENT ESTIMATOR
+         ==================================================================== -->
+    <section id="investment" class="investment-section">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <p class="eyebrow">Investment &amp; Session Planner</p>
+            <h2 class="display-heading section-heading">Tailor your <em>session</em> in moments.</h2>
+          </div>
+          <p class="section-lead">
+            Select your story, preferred setting, and optional heirloom keepsakes to preview a custom session plan&mdash;then carry every choice straight into your inquiry with one click.
+          </p>
+        </div>
+
+        <div class="planner-grid">
+          <!-- Interactive Builder Controls -->
+          <div>
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__num">Step 01</span>
+                <h3 class="planner-step__title">Choose Your Session Collection</h3>
+              </div>
+
+              <div class="session-options" role="radiogroup" aria-label="Select session type">
+                <button
+                  type="button"
+                  id="planner-session-newborn"
+                  class="session-option is-selected"
+                  role="radio"
+                  aria-checked="true"
+                  data-session="newborn"
+                >
+                  <div class="session-option__top">
+                    <span class="session-option__name">Newborn Studio</span>
+                    <span class="session-option__price">$550 CAD*</span>
+                  </div>
+                  <p class="session-option__desc">
+                    Baby-led fine-art &amp; lifestyle studio session (5&ndash;14 days new) with curated heirloom wraps, baskets, and parent portraits.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="planner-session-maternity"
+                  class="session-option"
+                  role="radio"
+                  aria-checked="false"
+                  data-session="maternity"
+                >
+                  <div class="session-option__top">
+                    <span class="session-option__name">Maternity Editorial</span>
+                    <span class="session-option__price">$425 CAD*</span>
+                  </div>
+                  <p class="session-option__desc">
+                    Luminous studio silhouettes or golden-hour Scarborough Bluffs portraits celebrating your growing family (28&ndash;34 weeks).
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="planner-session-milestones"
+                  class="session-option"
+                  role="radio"
+                  aria-checked="false"
+                  data-session="milestones"
+                >
+                  <div class="session-option__top">
+                    <span class="session-option__name">Milestone &amp; Cake Smash</span>
+                    <span class="session-option__price">$450 CAD*</span>
+                  </div>
+                  <p class="session-option__desc">
+                    Minimalist neutral first birthday portraits, wooden ONE blocks, linen bunting, and joyful cake-smash celebration.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="planner-session-family"
+                  class="session-option"
+                  role="radio"
+                  aria-checked="false"
+                  data-session="family"
+                >
+                  <div class="session-option__top">
+                    <span class="session-option__name">Family &amp; Motherhood</span>
+                    <span class="session-option__price">$475 CAD*</span>
+                  </div>
+                  <p class="session-option__desc">
+                    Relaxed, candid connection portraits on our cream bouclé studio sofa or outdoors across Durham Region &amp; the GTA.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  id="planner-session-bundle"
+                  class="session-option session-option--featured"
+                  role="radio"
+                  aria-checked="false"
+                  data-session="bundle"
+                >
+                  <div class="session-option__top">
+                    <span class="session-option__name">Bump to Baby &mdash; Maternity + Newborn Collection</span>
+                    <span class="session-option__price">$825 CAD*</span>
+                  </div>
+                  <p class="session-option__desc">
+                    Our most-loved pairing for expecting parents: two unhurried sessions documenting both the anticipation and your baby&rsquo;s first days earthside.
+                  </p>
+                  <span class="session-option__badge">Bundle Privilege &middot; Save $150 CAD*</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__num">Step 02</span>
+                <h3 class="planner-step__title">Setting &amp; Preferred Season</h3>
+              </div>
+
+              <div class="choice-row" role="radiogroup" aria-label="Preferred location setting">
+                <button
+                  type="button"
+                  id="planner-setting-studio"
+                  class="choice-chip is-selected"
+                  role="radio"
+                  aria-checked="true"
+                  data-setting="Sunlit Pickering Studio"
+                >
+                  Sunlit Pickering Studio
+                </button>
+                <button
+                  type="button"
+                  id="planner-setting-bluffs"
+                  class="choice-chip"
+                  role="radio"
+                  aria-checked="false"
+                  data-setting="Scarborough Bluffs / Outdoor Golden Hour"
+                >
+                  Scarborough Bluffs / Golden Hour
+                </button>
+                <button
+                  type="button"
+                  id="planner-setting-unsure"
+                  class="choice-chip"
+                  role="radio"
+                  aria-checked="false"
+                  data-setting="Help Me Decide"
+                >
+                  Help Me Decide
+                </button>
+              </div>
+
+              <p class="choice-sublabel">Preferred Season</p>
+              <div class="choice-row" role="radiogroup" aria-label="Preferred season">
+                <button type="button" class="choice-chip is-selected" role="radio" aria-checked="true" data-season="Spring">Spring</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-season="Summer">Summer</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-season="Autumn">Autumn</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-season="Winter">Winter</button>
+              </div>
+            </div>
+
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__num">Step 03</span>
+                <h3 class="planner-step__title">Optional Heirloom Additions</h3>
+              </div>
+
+              <div class="addon-grid">
+                <button type="button" id="addon-album" class="addon-toggle" aria-pressed="false" data-addon="album" data-addon-price="320" data-addon-label="Linen Heirloom Album">
+                  <span>
+                    <span class="addon-toggle__title">Linen Heirloom Album</span>
+                    <span class="addon-toggle__sub">Lay-flat 10&times;10 archival spreads</span>
+                  </span>
+                  <span class="addon-toggle__cost">+$320</span>
+                </button>
+                <button type="button" id="addon-fullgallery" class="addon-toggle" aria-pressed="false" data-addon="fullgallery" data-addon-price="225" data-addon-label="Full High-Res Gallery">
+                  <span>
+                    <span class="addon-toggle__title">Full High-Res Gallery</span>
+                    <span class="addon-toggle__sub">All curated color &amp; B&amp;W frames</span>
+                  </span>
+                  <span class="addon-toggle__cost">+$225</span>
+                </button>
+                <button type="button" id="addon-family" class="addon-toggle" aria-pressed="false" data-addon="family" data-addon-price="100" data-addon-label="Extended Family / Grandparents">
+                  <span>
+                    <span class="addon-toggle__title">Grandparents / Extended</span>
+                    <span class="addon-toggle__sub">Extra portrait time together</span>
+                  </span>
+                  <span class="addon-toggle__cost">+$100</span>
+                </button>
+                <button type="button" id="addon-cake" class="addon-toggle" aria-pressed="false" data-addon="cake" data-addon-price="85" data-addon-label="Minimalist Cake &amp; Florals">
+                  <span>
+                    <span class="addon-toggle__title">Minimalist Cake &amp; Florals</span>
+                    <span class="addon-toggle__sub">All-white bakery cake styling</span>
+                  </span>
+                  <span class="addon-toggle__cost">+$85</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Live Session Dossier Summary -->
+          <aside class="dossier-card" aria-live="polite" aria-label="Tailored Session Estimate">
+            <p class="dossier-card__eyebrow">Your Custom Session Dossier</p>
+            <h3 id="dossier-name" class="dossier-card__name">Newborn Studio</h3>
+
+            <div class="dossier-card__price-row">
+              <span class="dossier-card__price-label">Estimated Investment</span>
+              <div>
+                <span id="dossier-total" class="dossier-card__total">$550</span>
+                <span class="dossier-card__currency">CAD*</span>
+              </div>
+            </div>
+
+            <ul class="dossier-card__specs">
+              <li><span>Setting</span><strong id="dossier-setting">Sunlit Pickering Studio</strong></li>
+              <li><span>Season</span><strong id="dossier-season">Spring</strong></li>
+              <li><span>Ideal Window</span><strong id="dossier-window">Book 2nd trimester &middot; 5&ndash;14 days new</strong></li>
+              <li><span>Includes</span><strong id="dossier-includes">20 hand-edited digitals + styling guide</strong></li>
+              <li><span>Additions</span><strong id="dossier-addons">None selected</strong></li>
+            </ul>
+
+            <button type="button" id="btn-carry-plan" class="btn btn--primary dossier-card__cta">
+              Carry Plan Into Inquiry <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="dossier-card__note">
+              *Illustrative GTA studio investment guide for planning purposes. Maddy confirms exact current collections, digital image counts, and custom quotes upon inquiry.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. MEET MADDY — EDITORIAL PORTRAIT SPREAD
+         ==================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-spread">
+          <div class="about-portrait reveal">
+            <div class="about-portrait__frame">
+              <img
+                src="./assets/images/maddy-blazer.webp"
+                alt="Maathury (Maddy) Ratneswaran in a white blazer holding her Canon EOS R6 Mark II on a cream bouclé sofa in her sunlit Pickering studio"
+                class="about-portrait__img"
+                width="1000"
+                height="1500"
+                loading="lazy"
+              />
+              <div class="about-portrait__stamp">
+                <span>Maathury &ldquo;Maddy&rdquo; Ratneswaran</span>
+                <span>Pickering Studio, ON</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy reveal">
+            <p class="eyebrow">Behind The Lens</p>
+            <h2 class="display-heading section-heading">Hi, I&rsquo;m <em>Maddy</em> &mdash; mama of two, keeper of quiet moments.</h2>
+
+            <blockquote class="about-copy__quote">
+              &ldquo;My passion for photography began with my two amazing kids, who are growing up way too fast! I&rsquo;ve come to understand the importance of cherishing every milestone and memory, no matter how small.&rdquo;
+            </blockquote>
+
+            <p class="about-copy__text">
+              My name is Maathury&mdash;also known as Maddy :) This heartfelt connection to my own children drives me to create beautiful, lasting images for other families across Pickering, Durham Region, and the Greater Toronto Area, ensuring that their precious moments are captured and celebrated for years to come.
+            </p>
+            <p class="about-copy__text">
+              Whether we are wrapping your brand-new baby in soft ivory knits in my sunlit white wainscoting studio, watching your one-year-old giggle through their first taste of birthday icing, or catching golden sunset light along the Scarborough Bluffs, my promise is simple: you will feel completely at ease, never rushed, and deeply cared for.
+            </p>
+
+            <div class="about-facts">
+              <div>
+                <span class="about-fact__label">Home Studio</span>
+                <span class="about-fact__val">Pickering, Ontario</span>
+              </div>
+              <div>
+                <span class="about-fact__label">Serving</span>
+                <span class="about-fact__val">Durham Region &amp; GTA</span>
+              </div>
+              <div>
+                <span class="about-fact__label">Signature Light</span>
+                <span class="about-fact__val">Bright Airy &amp; Film B&amp;W</span>
+              </div>
+              <div>
+                <span class="about-fact__label">Follow Along</span>
+                <span class="about-fact__val">
+                  <a href="https://www.instagram.com/momentsbymaddy.to" target="_blank" rel="noopener noreferrer">@MomentsByMaddy.TO</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. CLIENT LOVE NOTES
+         ==================================================================== -->
+    <section id="love-notes" class="lovenotes-section">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <p class="eyebrow">Client Love Notes</p>
+            <h2 class="display-heading section-heading">Words from <em>Durham &amp; GTA</em> families.</h2>
+          </div>
+          <div class="filmstrip-controls">
+            <button type="button" id="lovenote-prev" class="icon-circle-btn icon-circle-btn--light" aria-label="Previous client note">
+              &larr;
+            </button>
+            <button type="button" id="lovenote-next" class="icon-circle-btn icon-circle-btn--light" aria-label="Next client note">
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="lovenote-deck reveal" id="lovenote-deck">
+          <div class="lovenote-photo">
+            <img
+              id="lovenote-img"
+              src="./assets/images/family-couch.webp"
+              alt="Client family portrait in sunlit studio"
+              width="1000"
+              height="667"
+              loading="lazy"
+            />
+          </div>
+
+          <div>
+            <p id="lovenote-tag" class="lovenote-content__tag">Family Studio Session &middot; Pickering</p>
+            <blockquote id="lovenote-quote" class="lovenote-content__quote">
+              &ldquo;Maddy has the calmest, warmest presence&mdash;our kids warmed up to her within minutes. Opening our gallery brought tears to my eyes; every frame looks like a fine-art print we will treasure forever.&rdquo;
+            </blockquote>
+            <p id="lovenote-author" class="lovenote-content__author">The S. Family</p>
+            <p id="lovenote-loc" class="lovenote-content__loc">Pickering, ON &middot; Sample Review Placeholder</p>
+
+            <div class="lovenote-nav">
+              <div id="lovenote-dots" class="lovenote-dots" role="tablist" aria-label="Select client testimonial"></div>
+              <button type="button" class="btn btn--secondary" data-open-booking>
+                Start Your Story
+              </button>
+            </div>
+            <p class="lovenote-note">
+              Editorial testimonial layout ready for Maddy&rsquo;s verified Pixieset &amp; Google Reviews quotes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. THE JOURNAL (MADDY'S 5 REAL PREP TOPICS)
+         ==================================================================== -->
+    <section id="journal" class="journal-section">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <p class="eyebrow">The Parent Journal</p>
+            <h2 class="display-heading section-heading">Thoughtful guides to <em>prepare</em> with ease.</h2>
+          </div>
+          <p class="section-lead">
+            Practical, calm advice from Maddy&rsquo;s studio journal&mdash;covering maternity timing, newborn comfort, sibling introductions, and stress-free first birthday cake smashes.
+          </p>
+        </div>
+
+        <div id="journal-grid" class="journal-grid">
+          <!-- Populated from Maddy's 5 real blog topics in scripts/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FREQUENTLY ASKED QUESTIONS
+         ==================================================================== -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="reveal">
+            <p class="eyebrow">Good To Know</p>
+            <h2 class="display-heading section-heading">Frequently asked <em>questions</em>.</h2>
+            <p class="section-lead">
+              Still wondering about wardrobe colours, fussy baby breaks, or where we meet in Durham Region? Send Maddy a quick note anytime.
+            </p>
+            <div style="margin-top:1.75rem;">
+              <button type="button" id="btn-faq-ask" class="btn btn--secondary" data-open-booking>
+                Ask Maddy Directly
+              </button>
+            </div>
+          </div>
+
+          <div class="faq-list reveal" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+                <span class="faq-trigger__q">When should we book our Maternity and Newborn sessions?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-panel__inner">
+                  <p>
+                    The ideal time to reserve is during your second trimester. Maternity portraits are typically photographed between 28 and 34 weeks when your bump is beautifully defined and you still feel comfortable moving. For Newborn sessions, we reserve your estimated due date on Maddy&rsquo;s calendar and finalize our exact studio morning once baby arrives&mdash;ideally within 5 to 14 days earthside.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span class="faq-trigger__q">Where is your sunlit studio located?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-panel__inner">
+                  <p>
+                    Moments by Maddy is based in Pickering, Ontario&mdash;easily accessible from Ajax, Whitby, Oshawa, Scarborough, Markham, and Toronto. For the comfort and privacy of our newborn families, the exact private studio address and parking details are shared upon booking confirmation. Outdoor golden-hour sessions take place across scenic Durham &amp; GTA spots including Scarborough Bluffs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span class="faq-trigger__q">What should our family wear for that airy, cohesive look?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-panel__inner">
+                  <p>
+                    Timeless neutrals photograph effortlessly in our all-white wainscoting studio and at golden hour: crisp white, warm ivory, cream knits, oatmeal linen, and soft beige. Avoid busy logos or neon tones that cast colour onto baby&rsquo;s skin. Every booked family receives Maddy&rsquo;s personal wardrobe prep guide and is welcome to text outfit photos beforehand.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span class="faq-trigger__q">What if my baby is fussy, hungry, or our toddler won&rsquo;t sit still?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-panel__inner">
+                  <p>
+                    Take a deep breath&mdash;every single session is 100% baby-led and toddler-friendly! We build generous buffer time for feeding, diaper changes, snuggles, and playful movement. Some of the most beloved heirloom photographs happen in the unscripted in-between moments when little ones are simply being themselves.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+                <span class="faq-trigger__q">How are our finished photographs delivered?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="faq-panel__inner">
+                  <p>
+                    You will receive a warm sneak peek shortly after your session, followed by your complete hand-edited high-resolution online Pixieset gallery where you can download images, share a private link with family, and order museum-grade prints or linen heirloom albums directly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. CONTACT & BOOKING BANNER
+         ==================================================================== -->
+    <section id="contact" class="contact-banner">
+      <div class="container">
+        <div class="contact-banner__grid">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--on-dark">Now Booking Durham &amp; GTA</p>
+            <h2 class="display-heading section-heading">Let&rsquo;s hold onto <em>this</em> season together.</h2>
+            <p class="contact-banner__lead">
+              Maddy accepts a limited number of Newborn, Maternity, Cake Smash, and Family sessions each month so every family receives unhurried attention and personal hand-editing.
+            </p>
+            <div class="hero__actions">
+              <button type="button" id="btn-contact-open" class="btn btn--light" data-open-booking>
+                Open Booking Inquiry <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a
+                href="https://www.instagram.com/momentsbymaddy.to"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--ghost-dark"
+              >
+                Instagram @MomentsByMaddy.TO
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-banner__portrait reveal">
+            <img
+              src="./assets/images/maddy-phone.webp"
+              alt="Maddy smiling with a vintage cream telephone and her Canon camera in her sunlit Pickering studio"
+              width="1000"
+              height="1500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="brand-mark">
+            <span class="brand-mark__name">Moments by Maddy</span>
+            <span class="brand-mark__loc">Pickering &middot; Durham Region &middot; GTA</span>
+          </a>
+          <p class="section-lead" style="font-size:var(--text-sm); margin-top:0.9rem;">
+            Timeless, sunlit studio and golden-hour photography celebrating motherhood, newborns, first milestones, and growing families across Ontario.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Portfolio</h3>
+          <ul class="footer-links">
+            <li><a href="#portfolio" data-jump-filter="newborn">Newborn Studio</a></li>
+            <li><a href="#portfolio" data-jump-filter="maternity">Maternity Editorial</a></li>
+            <li><a href="#portfolio" data-jump-filter="milestones">Milestones &amp; Cake Smash</a></li>
+            <li><a href="#portfolio" data-jump-filter="family">Family &amp; Motherhood</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Studio</h3>
+          <ul class="footer-links">
+            <li><a href="#experience">The Studio Experience</a></li>
+            <li><a href="#investment">Session Planner</a></li>
+            <li><a href="#about">Meet Maddy</a></li>
+            <li><a href="#journal">Parent Journal</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Connect</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-open-booking style="text-align:left; text-decoration:underline; text-underline-offset:4px;">Inquire About a Date</button></li>
+            <li><a href="https://www.instagram.com/momentsbymaddy.to" target="_blank" rel="noopener noreferrer">Instagram (@MomentsByMaddy.TO)</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61562700273545" target="_blank" rel="noopener noreferrer">Facebook Studio Page</a></li>
+            <li><span>Pickering, ON &middot; Durham &amp; GTA</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Moments by Maddy &middot; Maathury Ratneswaran Photography</span>
+        <span>Pickering, Ajax, Whitby, Oshawa, Scarborough, Markham &amp; Toronto</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Warm-Glass Action Bar -->
+  <nav id="mobile-bar" class="mobile-bar" aria-label="Quick Mobile Actions">
+    <a href="#portfolio" class="mobile-bar__btn">Explore</a>
+    <a href="#investment" class="mobile-bar__btn">Planner</a>
+    <button type="button" id="btn-mobile-bar-book" class="mobile-bar__btn mobile-bar__btn--primary" data-open-booking>
+      Book Session
+    </button>
+  </nav>
+
+  <!-- ====================================================================
+       FULL-SCREEN ARCHIVAL LIGHTBOX
+       ==================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-screen photo viewer">
+    <div class="lightbox__top">
+      <span id="lightbox-counter" class="lightbox__counter">FRAME 01 / 20</span>
+      <button type="button" id="lightbox-close" class="icon-circle-btn" aria-label="Close photo viewer">&times;</button>
+    </div>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <button type="button" id="lightbox-prev" class="icon-circle-btn lightbox__nav-btn lightbox__nav-btn--prev" aria-label="Previous photo">&larr;</button>
+      <img id="lightbox-img" class="lightbox__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
+      <button type="button" id="lightbox-next" class="icon-circle-btn lightbox__nav-btn lightbox__nav-btn--next" aria-label="Next photo">&rarr;</button>
+    </div>
+
+    <div class="lightbox__bottom">
+      <div>
+        <h3 id="lightbox-title" class="lightbox__caption-title"></h3>
+        <p id="lightbox-meta" class="lightbox__caption-meta"></p>
+      </div>
+      <button type="button" id="lightbox-inquire" class="btn btn--light">
+        Inquire About This Style <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Shared Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       BOOKING INQUIRY SLIDE-OVER DRAWER
+       ==================================================================== -->
+  <aside id="booking-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="booking-drawer-title">
+    <div class="side-drawer__head">
+      <h2 id="booking-drawer-title" class="side-drawer__title">Inquire With Maddy</h2>
+      <button type="button" id="booking-drawer-close" class="icon-circle-btn icon-circle-btn--light" aria-label="Close inquiry drawer">&times;</button>
+    </div>
+    <div class="side-drawer__body">
+      <div id="booking-plan-banner" class="plan-banner" hidden>
+        <strong>Custom Session Plan Attached</strong>
+        <span id="booking-plan-summary-text"></span>
+      </div>
+
+      <form id="inquiry-form" class="inquiry-form" novalidate>
+        <div class="form-row-2">
+          <div class="field" data-field="name">
+            <label for="inq-name" class="field__label">Your Name *</label>
+            <input type="text" id="inq-name" name="name" class="field__input" placeholder="e.g., Priya Nair" required autocomplete="name" />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="inq-email" class="field__label">Email Address *</label>
+            <input type="email" id="inq-email" name="email" class="field__input" placeholder="you@example.com" required autocomplete="email" />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field" data-field="sessionType">
+            <label for="inq-session" class="field__label">Session Type *</label>
+            <select id="inq-session" name="sessionType" class="field__select" required>
+              <option value="Newborn Studio">Newborn Studio</option>
+              <option value="Maternity Editorial">Maternity Editorial</option>
+              <option value="Milestone & Cake Smash">Milestone &amp; Cake Smash</option>
+              <option value="Family & Motherhood">Family &amp; Motherhood</option>
+              <option value="Bump to Baby (Maternity + Newborn)">Bump to Baby (Maternity + Newborn)</option>
+            </select>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="date">
+            <label for="inq-date" class="field__label">Due Date or Target Month</label>
+            <input type="text" id="inq-date" name="date" class="field__input" placeholder="e.g., May 2026 / Autumn" />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field="city">
+          <label for="inq-city" class="field__label">City / Area (Durham &amp; GTA)</label>
+          <input type="text" id="inq-city" name="city" class="field__input" placeholder="Pickering, Ajax, Whitby, Scarborough, Markham..." />
+        </div>
+
+        <div class="field" data-field="message">
+          <label for="inq-message" class="field__label">Tell Maddy About Your Family *</label>
+          <textarea
+            id="inq-message"
+            name="message"
+            class="field__textarea"
+            placeholder="Share your due date, little ones' ages, studio vs. Scarborough Bluffs preference, or anything you're dreaming of..."
+            required
+          ></textarea>
+          <span class="field__error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="btn-submit-inquiry" class="btn btn--primary" style="width:100%;">
+          Send Inquiry to Maddy <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <p class="dossier-card__note" style="margin-top:0;">
+          Maddy typically responds within 24&ndash;48 hours. You can also connect directly via Instagram
+          <a href="https://www.instagram.com/momentsbymaddy.to" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@MomentsByMaddy.TO</a>.
+        </p>
+      </form>
+
+      <div id="inquiry-success" class="inquiry-success" hidden>
+        <p class="eyebrow">Inquiry Prepared</p>
+        <h3 class="inquiry-success__title">Thank you, <span id="success-first-name">friend</span>.</h3>
+        <p class="about-copy__text" style="font-size:var(--text-sm);">
+          Your session inquiry summary is ready below. In this static preview, connect your preferred form endpoint (Formspree, Pixieset Studio Manager, or Google Workspace email) for live delivery&mdash;or copy your note right now to message Maddy directly.
+        </p>
+        <pre id="inquiry-success-summary" class="inquiry-success__summary"></pre>
+        <div class="hero__actions" style="margin-top:1rem;">
+          <button type="button" id="btn-copy-summary" class="btn btn--primary">Copy Inquiry Note</button>
+          <button type="button" id="btn-reset-inquiry" class="btn btn--secondary">Edit Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       JOURNAL EDITORIAL READING DRAWER
+       ==================================================================== -->
+  <aside id="journal-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="journal-drawer-title">
+    <div class="side-drawer__head">
+      <h2 id="journal-drawer-title" class="side-drawer__title">Studio Journal</h2>
+      <button type="button" id="journal-drawer-close" class="icon-circle-btn icon-circle-btn--light" aria-label="Close journal article">&times;</button>
+    </div>
+    <div class="side-drawer__body" id="journal-drawer-body">
+      <!-- Populated cleanly on click -->
+    </div>
+  </aside>
+
+  <script src="./scripts/main.js" defer></script>
+</body>
+</html>
