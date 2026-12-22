@@ -15,11 +15,11 @@
     {
       id: 'nb-cherry-blossom',
       src: './assets/images/nb-cherry-blossom.webp',
-      title: 'Spring Blossoms & Stillness',
+      title: 'Cherry Blossom Arrival',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Soft Window Light · Fine Art',
+      location: 'Pickering Studio',
+      light: 'Diffused Morning Window',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Swaddled newborn framed with delicate pink cherry blossom branches on pure white',
@@ -27,11 +27,11 @@
     {
       id: 'family-couch',
       src: './assets/images/family-couch.webp',
-      title: 'All-White Bouclé Morning',
+      title: 'Five on the Bouclé Sofa',
       category: 'family',
       categoryLabel: 'Family',
-      location: 'Pickering Wainscoting Studio',
-      light: 'Bright Natural Light',
+      location: 'Pickering Studio',
+      light: 'All-White Daylight',
       layout: 'wide',
       featuredReel: true,
       alt: 'Family of five dressed in crisp ivory and white smiling on cream bouclé sofa',
@@ -39,11 +39,11 @@
     {
       id: 'mat-bluffs-sunset',
       src: './assets/images/mat-bluffs-sunset.webp',
-      title: 'Golden Shoreline Walk',
+      title: 'Big Brother on the Bluffs',
       category: 'maternity',
       categoryLabel: 'Maternity',
-      location: 'Scarborough Bluffs · Lake Ontario',
-      light: 'Autumn Golden Hour',
+      location: 'Scarborough Bluffs',
+      light: 'Lake Ontario Sunset',
       layout: 'wide',
       featuredReel: true,
       alt: 'Expecting couple walking along Scarborough Bluffs beach at sunset with their dog',
@@ -51,11 +51,11 @@
     {
       id: 'cake-one-blocks',
       src: './assets/images/cake-one-blocks.webp',
-      title: 'Stacking Year One',
+      title: 'Twelve Months Tall',
       category: 'milestones',
-      categoryLabel: 'Milestones & Cake Smash',
-      location: 'Pickering Sunlit Studio',
-      light: 'Minimalist White Backdrop',
+      categoryLabel: 'Cake Smash',
+      location: 'Pickering Studio',
+      light: 'Crisp Studio Daylight',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Joyful one-year-old in white tulle dress stacking wooden ONE blocks beneath linen bunting',
@@ -63,11 +63,11 @@
     {
       id: 'nb-floral-crown',
       src: './assets/images/nb-floral-crown.webp',
-      title: 'Ivory Knit & Floral Halo',
+      title: 'Eight Days New',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Diffused Morning Light',
+      location: 'Pickering Studio',
+      light: 'Soft Overhead Light',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Sleeping newborn wearing white knit romper and delicate ivory floral crown',
@@ -75,11 +75,11 @@
     {
       id: 'mat-orchid',
       src: './assets/images/mat-orchid.webp',
-      title: 'White Orchid & Draped Silk',
+      title: 'Orchid & Window Light',
       category: 'maternity',
       categoryLabel: 'Maternity',
-      location: 'Pickering Sunlit Studio',
-      light: 'Backlit Editorial Window',
+      location: 'Pickering Studio',
+      light: 'Backlit Editorial',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Fine-art backlit studio maternity portrait in draped ivory gown holding white orchid',
@@ -87,11 +87,11 @@
     {
       id: 'detail-hand-ring',
       src: './assets/images/detail-hand-ring.webp',
-      title: 'Held From Day One',
+      title: 'Wrapped Around Your Finger',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Macro Natural Detail',
+      location: 'Pickering Studio',
+      light: 'Close-Up Natural Light',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Tiny newborn hand grasping a parent finger with engagement ring visible',
@@ -99,11 +99,11 @@
     {
       id: 'mat-bw-couple',
       src: './assets/images/mat-bw-couple.webp',
-      title: 'Quiet Anticipation',
+      title: 'Just Before Three',
       category: 'maternity',
       categoryLabel: 'Maternity',
-      location: 'Pickering Sunlit Studio',
-      light: 'Editorial Film B&W',
+      location: 'Pickering Studio',
+      light: '35mm-Style B&W',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Intimate black and white couple maternity portrait in minimalist studio',
@@ -111,11 +111,11 @@
     {
       id: 'cake-white-smash',
       src: './assets/images/cake-white-smash.webp',
-      title: 'First Taste of Icing',
+      title: 'Two Hands in Buttercream',
       category: 'milestones',
-      categoryLabel: 'Milestones & Cake Smash',
-      location: 'Pickering Sunlit Studio',
-      light: 'Bright Airy Studio',
+      categoryLabel: 'Cake Smash',
+      location: 'Pickering Studio',
+      light: 'Bright Studio Light',
       layout: 'portrait',
       featuredReel: true,
       alt: 'One-year-old girl in white lace dress reaching playfully for minimalist white birthday cake',
@@ -123,10 +123,10 @@
     {
       id: 'family-minimal-white',
       src: './assets/images/family-minimal-white.webp',
-      title: 'Unscripted Laughter',
+      title: 'Barefoot & In White',
       category: 'family',
       categoryLabel: 'Family',
-      location: 'Pickering Wainscoting Studio',
+      location: 'Pickering Studio',
       light: 'High-Key Daylight',
       layout: 'wide',
       featuredReel: false,
@@ -135,11 +135,11 @@
     {
       id: 'nb-lace-bonnet',
       src: './assets/images/nb-lace-bonnet.webp',
-      title: 'Heirloom Lace Bonnet',
+      title: 'Sunday Lace & Soft Sleep',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Soft Natural Window',
+      location: 'Pickering Studio',
+      light: 'Window-Lit Fine Art',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Sleeping newborn in heirloom white lace bonnet and dress on pure white',
@@ -147,11 +147,11 @@
     {
       id: 'mat-beach-bouquet',
       src: './assets/images/mat-beach-bouquet.webp',
-      title: 'Wildflowers by the Lake',
+      title: 'Lake Breeze & Wildflowers',
       category: 'maternity',
       categoryLabel: 'Maternity',
-      location: 'Scarborough Bluffs · GTA',
-      light: 'Warm Sunset Glow',
+      location: 'Scarborough Bluffs',
+      light: 'Golden Hour',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Sunset beach maternity portrait in ribbed white dress holding wildflower bouquet',
@@ -159,11 +159,11 @@
     {
       id: 'cake-oatmeal-crown',
       src: './assets/images/cake-oatmeal-crown.webp',
-      title: 'Oatmeal Overalls & Crown',
+      title: 'The Birthday Boy',
       category: 'milestones',
-      categoryLabel: 'Milestones & Cake Smash',
-      location: 'Pickering Sunlit Studio',
-      light: 'Soft Daylight',
+      categoryLabel: 'Cake Smash',
+      location: 'Pickering Studio',
+      light: 'Clean Morning Light',
       layout: 'portrait',
       featuredReel: false,
       alt: 'One-year-old boy wearing oatmeal linen overalls and minimalist birthday crown',
@@ -171,11 +171,11 @@
     {
       id: 'family-siblings',
       src: './assets/images/family-siblings.webp',
-      title: 'Gentle Sibling Bond',
+      title: 'Built-In Best Friends',
       category: 'family',
       categoryLabel: 'Family',
-      location: 'Pickering Sunlit Studio',
-      light: 'Natural Window Light',
+      location: 'Pickering Studio',
+      light: 'Warm Window Light',
       layout: 'portrait',
       featuredReel: true,
       alt: 'Tender sibling embrace on cream textured blanket in warm natural light',
@@ -183,11 +183,11 @@
     {
       id: 'nb-woven-basket',
       src: './assets/images/nb-woven-basket.webp',
-      title: 'Tucked in Woven Linen',
+      title: 'Curled Up in Wicker',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Organic Studio Texture',
+      location: 'Pickering Studio',
+      light: 'Soft Studio Light',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Newborn in white knit bonnet curled peacefully inside woven basket',
@@ -195,11 +195,11 @@
     {
       id: 'cake-balloons',
       src: './assets/images/cake-balloons.webp',
-      title: 'Soft Blue & Ivory Celebration',
+      title: 'Balloons & Frosting Smiles',
       category: 'milestones',
-      categoryLabel: 'Milestones & Cake Smash',
-      location: 'Pickering Sunlit Studio',
-      light: 'Bright Studio Daylight',
+      categoryLabel: 'Cake Smash',
+      location: 'Pickering Studio',
+      light: 'Bright Studio Light',
       layout: 'wide',
       featuredReel: false,
       alt: 'First birthday cake smash celebration framed with soft blue and white balloons',
@@ -207,11 +207,11 @@
     {
       id: 'mat-cream-knit',
       src: './assets/images/mat-cream-knit.webp',
-      title: 'Cozy Cream Silhouette',
+      title: 'Thirty-Two Weeks in Knit',
       category: 'maternity',
       categoryLabel: 'Maternity',
-      location: 'Pickering Sunlit Studio',
-      light: 'Editorial Side Light',
+      location: 'Pickering Studio',
+      light: 'Sculpted Side Light',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Minimalist maternity silhouette in cream knit sweater against light studio wall',
@@ -219,11 +219,11 @@
     {
       id: 'family-embrace',
       src: './assets/images/family-embrace.webp',
-      title: 'Close to Heart',
+      title: 'Right Where They Belong',
       category: 'family',
       categoryLabel: 'Family',
-      location: 'Pickering Sunlit Studio',
-      light: 'Soft Luminous Daylight',
+      location: 'Pickering Studio',
+      light: 'Natural Daylight',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Warm candid parent and child embrace wearing white against neutral backdrop',
@@ -231,11 +231,11 @@
     {
       id: 'nb-blush-wrap',
       src: './assets/images/nb-blush-wrap.webp',
-      title: 'Orchid Blush Swaddle',
+      title: 'Pink Swaddle, Deep Sleep',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Pure White High-Key',
+      location: 'Pickering Studio',
+      light: 'Pure White Daylight',
       layout: 'portrait',
       featuredReel: false,
       alt: 'Newborn in soft blush knit wrap resting peacefully on bright white backdrop',
@@ -243,11 +243,11 @@
     {
       id: 'detail-baby-fingers',
       src: './assets/images/detail-baby-fingers.webp',
-      title: 'Ten Tiny Promises',
+      title: 'Smaller Than Your Thumb',
       category: 'newborn',
       categoryLabel: 'Newborn',
-      location: 'Pickering Sunlit Studio',
-      light: 'Timeless Film B&W',
+      location: 'Pickering Studio',
+      light: 'Film-Grain B&W',
       layout: 'panorama',
       featuredReel: true,
       alt: 'Delicate black and white macro photograph of tiny baby fingers resting on white fabric',
@@ -259,13 +259,13 @@
      ------------------------------------------------------------------------ */
   const HERO_CHAPTERS = [
     {
-      caption: 'No. 01 — Maddy & Her Two Kids · Editorial B&W',
+      caption: 'No. 01 — Maddy & her two kids, nose to nose · 35mm-Style B&W',
     },
     {
-      caption: 'No. 02 — Pickering All-White Wainscoting Studio',
+      caption: 'No. 02 — Morning sun on the cream bouclé sofa · Pickering Studio',
     },
     {
-      caption: 'No. 03 — Scarborough Bluffs · Lake Ontario Golden Hour',
+      caption: 'No. 03 — Wind off Lake Ontario, 30 minutes to sunset · Scarborough Bluffs',
     },
   ];
 
@@ -277,9 +277,9 @@
       img: './assets/images/family-couch.webp',
       alt: 'Sunlit all-white studio portrait on cream bouclé sofa with classic wainscoting',
       quote:
-        '“Soft morning light pouring across architectural white wainscoting and warm bouclé textures—pure, bright, and seasonless.”',
-      bestFor: 'Newborn, Cake Smash & Indoor Maternity',
-      timing: '10:00 AM – 2:00 PM (Year-Round)',
+        '“Morning sun across white wainscoting and cream bouclé—bright, clean, and distraction-free in any Ontario winter or summer.”',
+      bestFor: 'Newborns, First Birthdays & Studio Maternity',
+      timing: '10:00 AM – 2:00 PM · All Year',
       swatches: [
         { hex: '#FFFFFF', title: 'Pure White' },
         { hex: '#F4EFE6', title: 'Ivory Cream' },
@@ -291,9 +291,9 @@
       img: './assets/images/mat-bluffs-sunset.webp',
       alt: 'Golden-hour maternity shoreline portrait along Scarborough Bluffs at sunset',
       quote:
-        '“Warm amber backlight skimming Lake Ontario and autumn cliffs—effortless movement, breeze, and golden-hour glow.”',
-      bestFor: 'Outdoor Maternity & Golden-Hour Family',
-      timing: '60–90 min before sunset (May – Oct)',
+        '“Warm amber light skimming Lake Ontario and the Scarborough Bluffs—wind in your hair, bare feet in the sand, and room for kids to run.”',
+      bestFor: 'Outdoor Maternity, Families & Pups Welcome',
+      timing: '60–90 min before sunset · May–Oct',
       swatches: [
         { hex: '#FAF6EE', title: 'Warm Ivory' },
         { hex: '#D7C5AE', title: 'Sandstone' },
@@ -305,9 +305,9 @@
       img: './assets/images/mat-bw-couple.webp',
       alt: 'Intimate fine-art black and white couple maternity portrait',
       quote:
-        '“Stripped back to pure gesture, tender hands, and subtle film grain—photographs that never age on your walls.”',
-      bestFor: 'Intimate Maternity, Newborn Details & Motherhood',
-      timing: 'Included across all Studio Collections',
+        '“Just eye contact, tiny fingers, and classic film grain—the frames that still stop you in the hallway twenty years from now.”',
+      bestFor: 'Motherhood, Couple Maternity & Newborn Details',
+      timing: 'Woven into every single gallery',
       swatches: [
         { hex: '#FFFFFF', title: 'Crisp White' },
         { hex: '#E5E1DC', title: 'Soft Alabaster' },
@@ -326,32 +326,32 @@
       selectValue: 'Newborn Studio',
       basePrice: 550,
       window: 'Book 2nd trimester · 5–14 days new',
-      includes: '20 hand-edited digitals + wraps & styling guide',
+      includes: '20 edited digitals + wraps & styling guide',
     },
     maternity: {
-      name: 'Maternity Editorial',
-      selectValue: 'Maternity Editorial',
+      name: 'Maternity Portraits',
+      selectValue: 'Maternity Portraits',
       basePrice: 425,
-      window: 'Ideal between 28–34 weeks',
-      includes: '15 hand-edited digitals + studio or Bluffs',
+      window: 'Best between 28–34 weeks',
+      includes: '15 edited digitals · studio or Bluffs',
     },
     milestones: {
-      name: 'Milestone & Cake Smash',
-      selectValue: 'Milestone & Cake Smash',
+      name: 'First Birthday & Cake Smash',
+      selectValue: 'First Birthday & Cake Smash',
       basePrice: 450,
-      window: 'Book 6–8 weeks before 1st birthday',
-      includes: '18 hand-edited digitals + ONE blocks & neutral set',
+      window: 'Book 6–8 weeks before turning one',
+      includes: '18 edited digitals + ONE blocks & white set',
     },
     family: {
       name: 'Family & Motherhood',
       selectValue: 'Family & Motherhood',
       basePrice: 475,
-      window: 'Flexible year-round studio or golden hour',
-      includes: '20 hand-edited digitals + wardrobe guide',
+      window: 'Year-round studio or May–Oct sunsets',
+      includes: '20 edited digitals + wardrobe guide',
     },
     bundle: {
       name: 'Bump to Baby (Maternity + Newborn)',
-      selectValue: 'Bump to Baby (Maternity + Newborn)',
+      selectValue: 'Bump to Baby Bundle',
       basePrice: 825,
       window: '28–34 wks Maternity + 5–14 days Newborn',
       includes: 'Both full sessions + priority due-date hold (Save $150)',
@@ -367,36 +367,36 @@
       alt: 'Studio family portrait on cream bouclé couch',
       tag: 'Family Studio Session · Pickering',
       quote:
-        '“Maddy has the calmest, warmest presence—our kids warmed up to her within minutes. Opening our gallery brought tears to my eyes; every frame looks like a fine-art print we will treasure forever.”',
+        '“My three-year-old never sits still for anyone, and somehow Maddy had him giggling on the white couch in five minutes flat. For the first time since having kids, I actually love how I look in our family photos.”',
       author: 'The S. Family',
-      loc: 'Pickering, ON · Sample Review Layout',
+      loc: 'Pickering, ON · Sample Parent Note',
     },
     {
       img: './assets/images/nb-sleeping-knit.webp',
       alt: 'Peaceful sleeping newborn in white knit sweater',
       tag: 'Newborn Studio Session · Durham Region',
       quote:
-        '“Walking into her warm, sunlit white studio at ten days postpartum felt like exhaling. Maddy handled our baby with such gentle patience and gave us the most timeless newborn keepsakes.”',
+        '“At nine days postpartum I was running on two hours of sleep and almost cried walking in—Maddy handed me water, told me to sit back, and settled our daughter like magic. Every single frame is hanging in our hallway.”',
       author: 'Priya & Arjun',
-      loc: 'Ajax, ON · Sample Review Layout',
+      loc: 'Ajax, ON · Sample Parent Note',
     },
     {
       img: './assets/images/mat-bluffs-sunset.webp',
       alt: 'Golden-hour Scarborough Bluffs maternity portrait with dog',
       tag: 'Golden-Hour Maternity · Scarborough Bluffs',
       quote:
-        '“We were nervous about feeling awkward in front of a camera, but Maddy guided us so effortlessly—even with our excited pup! The sunset glow along the Bluffs felt straight out of a magazine.”',
+        '“My husband hates getting his photo taken and our golden retriever has zero chill, yet Maddy made the Bluffs feel like an easy evening walk. Seeing that sunset light around our bump still gives me chills.”',
       author: 'Maya & Devon',
-      loc: 'Scarborough, ON · Sample Review Layout',
+      loc: 'Scarborough, ON · Sample Parent Note',
     },
     {
       img: './assets/images/cake-white-smash.webp',
       alt: 'Baby girl reaching joyfully for minimalist white birthday cake',
       tag: 'First Birthday Cake Smash · GTA',
       quote:
-        '“Clean, joyful, and zero visual clutter. Everything was styled to perfection in soft whites and linens, and Maddy caught every tiny giggle and icing-covered finger.”',
+        '“No loud backdrops, no clutter—just bright white light, wooden ONE blocks, and our daughter’s frosting-covered grin. Maddy caught every squished cheek and belly laugh before the sugar crash even hit.”',
       author: 'Nisha K.',
-      loc: 'Markham, ON · Sample Review Layout',
+      loc: 'Markham, ON · Sample Parent Note',
     },
   ];
 
@@ -410,7 +410,7 @@
       title: 'When to Schedule Your Maternity Photoshoot',
       img: './assets/images/mat-bump-hands.webp',
       excerpt:
-        'Finding the sweet spot between 28 and 34 weeks so your bump is beautifully defined while you still feel comfortable and glowing.',
+        'Why weeks 28 to 34 are the sweet spot—round bump, comfortable shoes, and energy left for a Bluffs sunset walk.',
       body: `
         <p>One of the most frequent questions expecting parents across Pickering and the GTA ask is: <em>“When is the best week to book my maternity portraits?”</em></p>
         <h4>The Sweet Spot: 28 to 34 Weeks</h4>
@@ -429,7 +429,7 @@
       title: 'How to Prepare for a Cake Smash',
       img: './assets/images/cake-clouds.webp',
       excerpt:
-        'Nap timing, icing texture, neutral outfit styling, and the joyful secret to capturing genuine giggles on your little one’s first milestone.',
+        'Why room-temperature buttercream beats fondant, when to schedule around naps, and how to get real belly laughs.',
       body: `
         <p>Turning one is a whirlwind milestone—and a minimalist, sunlit studio cake smash keeps the focus right where it belongs: on your baby’s curious expressions, chubby fingers, and pure joy.</p>
         <h4>Four Gentle Tips for a Happy Smash</h4>
@@ -437,7 +437,7 @@
           <li><strong>Schedule Around Morning Nap:</strong> Book right after your baby’s first nap when they are rested and curious.</li>
           <li><strong>Soft Whipped or Buttercream Frosting:</strong> Skip fondant! Soft ivory buttercream at room temperature lets tiny hands dive right in.</li>
           <li><strong>Do a Mini Practice Taste:</strong> Let your baby touch a spoonful of yogurt or whipped cream a few days prior so new textures feel fun, not startling.</li>
-          <li><strong>Clean Portraits First:</strong> We always capture timeless milestone portraits with wooden ONE blocks and family cuddles <em>before</em> the cake comes out!</li>
+          <li><strong>Clean Portraits First:</strong> We always capture clean milestone portraits with wooden ONE blocks and family cuddles <em>before</em> the cake comes out!</li>
         </ul>
       `,
     },
@@ -447,9 +447,9 @@
       title: 'How to Prepare for Your Newborn Shoot',
       img: './assets/images/detail-newborn-feet.webp',
       excerpt:
-        'A calm, zero-stress morning routine for new parents—covering studio warmth, feeding timing, and what to tuck into your diaper bag.',
+        'What to dress baby in for the car ride, why you can leave props at home, and how to survive a 10-day-old morning outing.',
       body: `
-        <p>Stepping out of the house with a brand-new baby can feel daunting, which is why Maddy’s Pickering studio is kept cozy, unhurried, and stocked with neutral wraps, knit rompers, and organic baskets.</p>
+        <p>Stepping out of the house with a brand-new baby can feel daunting, which is why Maddy’s Pickering studio is kept warm, calm, and stocked with neutral wraps, knit rompers, and organic baskets.</p>
         <h4>Simple Morning Prep</h4>
         <ul>
           <li><strong>Loose Sleeper on the Drive Over:</strong> Dress baby in a simple zip-up onesie so we can gently undress them without waking a deep sleep.</li>
@@ -464,13 +464,13 @@
       title: 'A Special Introduction: When Your Baby Meets Your Baby',
       img: './assets/images/family-candid-studio.webp',
       excerpt:
-        'Celebrating older siblings—and beloved furry firstborns—with patience, gentle prompts, and honest connection frames.',
+        'How we capture big siblings—and four-legged firstborns—meeting the new baby without a single forced “say cheese.”',
       body: `
         <p>Watching your older child or family pup gently lean in to meet their newest sibling is one of the most moving moments a parent will ever witness.</p>
         <h4>Keeping Sibling Moments Natural</h4>
         <ul>
           <li><strong>Start With Connection Early:</strong> We capture sibling and family snuggles near the start of your session while toddlers have fresh curiosity and energy.</li>
-          <li><strong>Zero Forced Smiles:</strong> Instead of asking little ones to say “cheese,” we invite quiet whispers, counting tiny toes, and kissing baby’s forehead.</li>
+          <li><strong>Zero Forced Smiles:</strong> Instead of asking little ones to say “cheese,” we invite soft whispers, counting tiny toes, and kissing baby’s forehead.</li>
           <li><strong>Bringing Your Dog:</strong> Outdoor golden-hour sessions at Scarborough Bluffs or Durham trails welcome leashed pups (bandanas encouraged!).</li>
         </ul>
       `,
@@ -481,12 +481,12 @@
       title: 'Midwife vs. OB/GYN: Choosing the Right Care for Your Pregnancy',
       img: './assets/images/mat-spotlight.webp',
       excerpt:
-        'A warm Ontario parent overview comparing midwifery and obstetric care across Durham Region and the Greater Toronto Area.',
+        'An honest Ontario parent rundown on OHIP-covered midwifery vs. OB care across Durham Region and the GTA.',
       body: `
         <p>In Ontario, expecting families covered by OHIP have the wonderful choice between a registered Midwife or an Obstetrician (OB/GYN)—and understanding how each supports your birth preferences brings tremendous peace of mind.</p>
         <h4>Key Differences in Ontario</h4>
         <ul>
-          <li><strong>Midwifery Care:</strong> Continuity with a small team of midwives, longer unhurried prenatal visits, choice of hospital or home birth, and home postpartum check-ins during baby’s first weeks.</li>
+          <li><strong>Midwifery Care:</strong> Continuity with a small team of midwives, longer, relaxed prenatal visits, choice of hospital or home birth, and home postpartum check-ins during baby’s first weeks.</li>
           <li><strong>OB/GYN Care:</strong> Specialized medical and surgical expertise ideal for higher-risk pregnancies, planned C-sections, or parents who prefer hospital-centered specialist care.</li>
           <li><strong>Apply Early:</strong> Durham Region and GTA midwifery practices fill quickly—many moms submit intake forms as soon as they see a positive test!</li>
         </ul>
@@ -506,7 +506,7 @@
 
   const plannerState = {
     sessionKey: 'newborn',
-    setting: 'Sunlit Pickering Studio',
+    setting: 'Pickering White Studio',
     season: 'Spring',
     addons: new Map(),
   };
@@ -806,7 +806,7 @@
             <div class="gallery-card__media">
               <img src="${item.src}" alt="${item.alt}" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__zoom">View Print</span>
+                <span class="gallery-card__zoom">Open Frame</span>
               </div>
             </div>
             <div class="gallery-card__meta">
@@ -923,13 +923,13 @@
         closeLightbox();
         const mapCategory = {
           newborn: 'Newborn Studio',
-          maternity: 'Maternity Editorial',
-          milestones: 'Milestone & Cake Smash',
+          maternity: 'Maternity Portraits',
+          milestones: 'First Birthday & Cake Smash',
           family: 'Family & Motherhood',
         };
         openBookingDrawer({
           sessionType: (item && mapCategory[item.category]) || 'Newborn Studio',
-          note: item ? `Inspired by "${item.title}" (${item.location} · ${item.light}).` : '',
+          note: item ? `I loved "${item.title}" (${item.location}) and would love something with this same feel!` : '',
         });
       });
     }
@@ -1160,7 +1160,7 @@
         openBookingDrawer({
           sessionType: plan.selectValue,
           planSummary: summaryText,
-          note: `Hi Maddy! We put together a custom session plan: ${summaryText}. We'd love to check your upcoming availability!`,
+          note: `Hi Maddy! I put together a quick session plan: ${summaryText}. Would love to see what dates you have open!`,
         });
       });
     }
@@ -1260,7 +1260,7 @@
             <h3 class="journal-card__title">${art.title}</h3>
             <p class="journal-card__excerpt">${art.excerpt}</p>
             <button type="button" class="journal-card__btn" id="read-${art.id}" data-read-article="${art.id}">
-              Read Prep Guide &rarr;
+              Read the Guide &rarr;
             </button>
           </div>
         </article>
@@ -1280,7 +1280,7 @@
         <div class="article-reader__body">${art.body}</div>
         <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-linen);">
           <button type="button" class="btn btn--primary" id="btn-article-inquire" style="width:100%;">
-            Inquire With Maddy About This Session &rarr;
+            Ask Maddy About Dates &rarr;
           </button>
         </div>
       `;
@@ -1415,14 +1415,18 @@
         const emailVal = (emailEl && emailEl.value.trim()) || '';
         const msgVal = (msgEl && msgEl.value.trim()) || '';
 
-        setFieldError('name', nameVal.length >= 2 ? '' : 'Please share your name.');
+        setFieldError('name', nameVal.length >= 2 ? '' : 'Pop your name in so Maddy knows who she’s writing back to.');
         setFieldError(
           'email',
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : 'Please enter a valid email address.'
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)
+            ? ''
+            : 'Double-check your email address so Maddy’s reply reaches you.'
         );
         setFieldError(
           'message',
-          msgVal.length >= 10 ? '' : 'Please tell Maddy a little about your session or due date.'
+          msgVal.length >= 10
+            ? ''
+            : 'Tell Maddy a quick line about your due date, kids, or what you have in mind.'
         );
 
         if (!valid) return;
@@ -1454,9 +1458,9 @@
         const text = summaryPre.textContent || '';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
-            copyBtn.textContent = 'Copied to Clipboard ✓';
+            copyBtn.textContent = 'Copied ✓';
             window.setTimeout(() => {
-              copyBtn.textContent = 'Copy Inquiry Note';
+              copyBtn.textContent = 'Copy Note';
             }, 2200);
           });
         }

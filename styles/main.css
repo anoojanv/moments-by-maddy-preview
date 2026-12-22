@@ -733,7 +733,7 @@ a {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 4.25rem);
   align-items: center;
 }
@@ -747,6 +747,7 @@ a {
 
 .hero__copy {
   position: relative;
+  min-width: 0;
 }
 
 .hero__title {
@@ -876,6 +877,7 @@ body.is-revealed .hero__title-line:nth-child(3) .hero__title-inner {
 /* Hero Visual Composition Stage */
 .hero__stage {
   position: relative;
+  min-width: 0;
   padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
 }
 
