@@ -255,19 +255,85 @@
   ];
 
   /* ------------------------------------------------------------------------
-     HERO CHAPTERS
+     HERO LIVING KEEPSAKE PRINTS (5 Fanned Studio Prints + Tucked Macro Proof)
      ------------------------------------------------------------------------ */
-  const HERO_CHAPTERS = [
+  const HERO_KEEPSAKE_PRINTS = [
     {
-      caption: 'No. 01 — Maddy & her two kids, nose to nose · 35mm-Style B&W',
+      id: 'hero-bw-family',
+      src: './assets/images/hero-bw-family.webp',
+      title: 'Maddy & Her Two Kids, Nose to Nose',
+      caption: 'Maddy & her two kids, nose to nose',
+      stamp: '01 · Pickering Studio · 35mm B&W',
+      category: 'family',
+      categoryLabel: 'Family',
+      location: 'Pickering Studio',
+      light: '35mm-Style B&W',
+      alt: 'Film-grain black and white portrait of Maddy smiling nose-to-nose with her son and daughter on a studio bench',
     },
     {
-      caption: 'No. 02 — Morning sun on the cream bouclé sofa · Pickering Studio',
+      id: 'family-couch',
+      src: './assets/images/family-couch.webp',
+      title: 'Morning Sun on Cream Bouclé',
+      caption: 'Morning sun on cream bouclé',
+      stamp: '02 · Pickering Studio · Daylight',
+      category: 'family',
+      categoryLabel: 'Family',
+      location: 'Pickering Studio',
+      light: 'All-White Daylight',
+      alt: 'Sunlit all-white Pickering studio family portrait dressed in ivory on a cream bouclé couch',
     },
     {
-      caption: 'No. 03 — Wind off Lake Ontario, 30 minutes to sunset · Scarborough Bluffs',
+      id: 'nb-cherry-blossom',
+      src: './assets/images/nb-cherry-blossom.webp',
+      title: 'Cherry Blossoms & Eight Days New',
+      caption: 'Cherry blossoms & eight days new',
+      stamp: '03 · Pickering Studio · Newborn',
+      category: 'newborn',
+      categoryLabel: 'Newborn',
+      location: 'Pickering Studio',
+      light: 'Diffused Morning Window',
+      alt: 'Swaddled newborn framed with delicate pink cherry blossom branches on pure white',
+    },
+    {
+      id: 'mat-bluffs-sunset',
+      src: './assets/images/mat-bluffs-sunset.webp',
+      title: '30 Min to Sunset With Big Brother',
+      caption: '30 min to sunset with big brother',
+      stamp: '04 · Scarborough Bluffs · Golden Hour',
+      category: 'maternity',
+      categoryLabel: 'Maternity',
+      location: 'Scarborough Bluffs',
+      light: 'Lake Ontario Sunset',
+      alt: 'Golden-hour maternity shoreline walk at Scarborough Bluffs with expecting parents and their dog',
+    },
+    {
+      id: 'cake-one-blocks',
+      src: './assets/images/cake-one-blocks.webp',
+      title: 'Twelve Months Tall & Wooden Blocks',
+      caption: 'Twelve months tall & wooden blocks',
+      stamp: '05 · Pickering Studio · First Year',
+      category: 'milestones',
+      categoryLabel: 'Cake Smash',
+      location: 'Pickering Studio',
+      light: 'Crisp Studio Daylight',
+      alt: 'Joyful one-year-old in white tulle dress stacking wooden ONE blocks beneath linen bunting',
     },
   ];
+
+  const HERO_PEEK_PRINT = {
+    id: 'detail-hand-ring',
+    src: './assets/images/detail-hand-ring.webp',
+    title: 'Wrapped Around Your Finger',
+    caption: 'Wrapped around your finger',
+    stamp: 'Studio Proof · Macro',
+    category: 'newborn',
+    categoryLabel: 'Newborn',
+    location: 'Pickering Studio',
+    light: 'Close-Up Natural Light',
+    alt: 'Close-up of a newborn baby’s tiny hand gently holding a parent’s finger',
+  };
+
+  const HERO_LIGHTBOX_LIST = [...HERO_KEEPSAKE_PRINTS, HERO_PEEK_PRINT];
 
   /* ------------------------------------------------------------------------
      LIGHT & ATMOSPHERE MOODS
@@ -545,57 +611,366 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. OPENING SUNLIT APERTURE CURTAIN
+     2. INSTANT NON-BLOCKING ARRIVAL REVEAL
      ------------------------------------------------------------------------ */
-  function initApertureCurtain() {
-    const curtain = document.getElementById('aperture-curtain');
-    if (!curtain) {
-      document.body.classList.add('is-revealed');
-      return;
-    }
-
+  function initInstantArrivalReveal() {
+    const stage = document.getElementById('keepsake-stage');
     if (prefersReducedMotion) {
-      curtain.classList.add('is-done');
       document.body.classList.add('is-revealed');
+      if (stage) stage.classList.add('has-arrived');
       return;
     }
 
-    let dismissed = false;
-    function openCurtain() {
-      if (dismissed) return;
-      dismissed = true;
-      curtain.classList.add('is-opening');
-      document.body.classList.add('is-revealed');
-      window.setTimeout(() => {
-        curtain.classList.add('is-done');
-      }, 720);
-    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.body.classList.add('is-revealed');
+      });
+    });
 
-    curtain.addEventListener('click', openCurtain, { once: true });
-    window.addEventListener('keydown', openCurtain, { once: true });
-    window.addEventListener('wheel', openCurtain, { once: true, passive: true });
-    window.addEventListener('touchstart', openCurtain, { once: true, passive: true });
-    window.setTimeout(openCurtain, 280);
+    if (stage) {
+      window.setTimeout(() => {
+        stage.classList.add('has-arrived');
+      }, 1150);
+    }
   }
 
   /* ------------------------------------------------------------------------
-     3. HEADER SCROLL STATE, MOBILE DRAWER & FLOATING ACTION BAR
+     2B. LAYER 1: VOLUMETRIC MORNING WINDOW-LIGHT & GOLDEN BOKEH CANVAS
+     ------------------------------------------------------------------------ */
+  function initSunlitAtmosphere() {
+    const heroEl = document.getElementById('hero');
+    const canvas = document.getElementById('sunlit-atmosphere-canvas');
+    if (!heroEl || !canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let motes = [];
+    let rafId = null;
+    let isHeroVisible = true;
+    let startTime = null;
+    let lastFrameTime = null;
+
+    // Smooth fine-pointer parallax state
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let currMouseX = 0;
+    let currMouseY = 0;
+
+    // 4 Georgian studio window-pane shafts angling down-left (-26 deg)
+    const SHAFTS = [
+      { xFrac: 0.56, wFrac: 0.088, baseAlpha: 0.17, period: 9.5, phase: 0.4, sway: 9 },
+      { xFrac: 0.69, wFrac: 0.128, baseAlpha: 0.25, period: 11.8, phase: 2.1, sway: 10 },
+      { xFrac: 0.85, wFrac: 0.115, baseAlpha: 0.23, period: 13.4, phase: 4.3, sway: 8 },
+      { xFrac: 0.99, wFrac: 0.095, baseAlpha: 0.18, period: 15.1, phase: 5.5, sway: 10 },
+    ];
+
+    function pickMoteColor() {
+      const r = Math.random();
+      if (r < 0.45) return { h: 38, s: 74, l: 82 }; // Sunlit Champagne
+      if (r < 0.75) return { h: 33, s: 58, l: 74 }; // Golden-Hour Honey
+      if (r < 0.9) return { h: 9, s: 42, l: 80 };   // Orchid Blush
+      return { h: 42, s: 60, l: 96 };               // Luminous Ivory
+    }
+
+    function createMotes(w, h) {
+      const count = w >= 980 ? 28 : 14;
+      const list = [];
+      for (let i = 0; i < count; i += 1) {
+        const tierRoll = i / count;
+        let tier = 'far';
+        let depth = 0.25 + Math.random() * 0.2;
+        let radius = 2 + Math.random() * 2.5;
+        let alpha = 0.14 + Math.random() * 0.1;
+        let vy = -(4 + Math.random() * 4);
+
+        if (tierRoll >= 0.45 && tierRoll < 0.83) {
+          tier = 'mid';
+          depth = 0.5 + Math.random() * 0.25;
+          radius = 6 + Math.random() * 6;
+          alpha = 0.15 + Math.random() * 0.11;
+          vy = -(6 + Math.random() * 5);
+        } else if (tierRoll >= 0.83) {
+          tier = 'near';
+          depth = 0.8 + Math.random() * 0.2;
+          radius = 16 + Math.random() * 12;
+          alpha = 0.06 + Math.random() * 0.07;
+          vy = -(8 + Math.random() * 6);
+        }
+
+        // Bias 70% of motes toward sunlit right & upper-center two-thirds
+        const inSunbeam = Math.random() < 0.7;
+        const x = inSunbeam ? (0.28 + Math.random() * 0.72) * w : Math.random() * w;
+        const y = Math.random() * h;
+
+        list.push({
+          tier,
+          depth,
+          radius,
+          alpha,
+          vy,
+          x,
+          y,
+          swayAmp: 6 + Math.random() * 14,
+          swaySpeed: 0.35 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.5 + Math.random() * 0.7,
+          color: pickMoteColor(),
+        });
+      }
+      return list;
+    }
+
+    function resizeCanvas() {
+      const nextW = Math.max(1, heroEl.clientWidth);
+      const nextH = Math.max(1, heroEl.clientHeight);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const bucketChanged = (width >= 980) !== (nextW >= 980) || motes.length === 0;
+
+      width = nextW;
+      height = nextH;
+      dpr = nextDpr;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (bucketChanged) {
+        motes = createMotes(width, height);
+      }
+
+      if (prefersReducedMotion) {
+        drawFrame(1400, 0);
+      }
+    }
+
+    function drawShafts(tSec, bloom) {
+      const angleRad = (-26 * Math.PI) / 180;
+      const beamLen = Math.hypot(width, height) * 1.15;
+
+      for (let i = 0; i < SHAFTS.length; i += 1) {
+        const s = SHAFTS[i];
+        const wave = Math.sin((tSec * Math.PI * 2) / s.period + s.phase);
+        const alpha = s.baseAlpha * (0.84 + 0.16 * wave) * bloom;
+        const swayX = Math.cos((tSec * Math.PI * 2) / (s.period * 1.15) + s.phase) * s.sway;
+        const originX = s.xFrac * width + swayX + currMouseX * -16;
+        const originY = -height * 0.12;
+        const beamW = Math.max(46, s.wFrac * width);
+
+        ctx.save();
+        ctx.translate(originX, originY);
+        ctx.rotate(angleRad);
+
+        // Soft lengthwise golden gradient
+        const lenGrad = ctx.createLinearGradient(0, 0, 0, beamLen);
+        lenGrad.addColorStop(0, `hsla(38, 76%, 91%, ${(alpha * 0.95).toFixed(3)})`);
+        lenGrad.addColorStop(0.32, `hsla(33, 62%, 85%, ${(alpha * 0.56).toFixed(3)})`);
+        lenGrad.addColorStop(0.68, `hsla(9, 44%, 83%, ${(alpha * 0.18).toFixed(3)})`);
+        lenGrad.addColorStop(1, 'hsla(36, 40%, 96%, 0)');
+
+        // Feather beam softly using layered horizontal passes for sunlit window glass realism
+        ctx.fillStyle = lenGrad;
+        ctx.globalAlpha = 0.45;
+        ctx.fillRect(-beamW * 0.72, 0, beamW * 1.44, beamLen);
+        ctx.globalAlpha = 0.7;
+        ctx.fillRect(-beamW * 0.48, 0, beamW * 0.96, beamLen);
+        ctx.globalAlpha = 1;
+        ctx.fillRect(-beamW * 0.28, 0, beamW * 0.56, beamLen);
+
+        ctx.restore();
+      }
+    }
+
+    function drawMotes(tSec, dtSec, bloom) {
+      const pad = 32;
+      for (let i = 0; i < motes.length; i += 1) {
+        const m = motes[i];
+        if (dtSec > 0) {
+          m.y += m.vy * dtSec;
+          if (m.y < -pad) {
+            m.y = height + pad;
+            m.x = Math.random() < 0.7 ? (0.28 + Math.random() * 0.72) * width : Math.random() * width;
+          }
+          if (m.x < -pad) m.x = width + pad;
+          if (m.x > width + pad) m.x = -pad;
+        }
+
+        const sway = Math.sin(tSec * m.swaySpeed + m.phase) * m.swayAmp;
+        const px = m.x + sway + currMouseX * m.depth * -24;
+        const py = m.y + currMouseY * m.depth * -18;
+        const twinkle = 0.78 + 0.22 * Math.sin(tSec * m.twinkleSpeed + m.phase * 1.7);
+        const a = m.alpha * twinkle * (0.45 + 0.55 * bloom);
+        const { h, s, l } = m.color;
+
+        if (m.tier === 'near') {
+          // Dreamy out-of-focus lens bokeh halo with soft luminous rim
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, m.radius);
+          grad.addColorStop(0, `hsla(${h}, ${s}%, ${l}%, ${(a * 0.52).toFixed(3)})`);
+          grad.addColorStop(0.58, `hsla(${h}, ${s}%, ${l}%, ${(a * 0.62).toFixed(3)})`);
+          grad.addColorStop(0.74, `hsla(${h}, ${s}%, ${Math.min(98, l + 8)}%, ${(a * 0.95).toFixed(3)})`);
+          grad.addColorStop(1, `hsla(${h}, ${s}%, ${l}%, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, m.radius, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (m.tier === 'mid') {
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, m.radius);
+          grad.addColorStop(0, `hsla(${h}, ${s}%, ${Math.min(98, l + 6)}%, ${a.toFixed(3)})`);
+          grad.addColorStop(0.55, `hsla(${h}, ${s}%, ${l}%, ${(a * 0.48).toFixed(3)})`);
+          grad.addColorStop(1, `hsla(${h}, ${s}%, ${l}%, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, m.radius, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `hsla(${h}, ${s}%, ${l}%, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, m.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawFrame(elapsedMs, dtSec) {
+      if (!width || !height) return;
+      ctx.clearRect(0, 0, width, height);
+
+      // Cubic ease-out arrival bloom (0.32 -> 1.0 over 1300ms)
+      const progress = Math.min(1, Math.max(0, elapsedMs / 1300));
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const bloom = 0.32 + 0.68 * easeOut;
+
+      currMouseX += (targetMouseX - currMouseX) * 0.045;
+      currMouseY += (targetMouseY - currMouseY) * 0.045;
+
+      const tSec = elapsedMs * 0.001;
+      drawShafts(tSec, bloom);
+      drawMotes(tSec, dtSec, bloom);
+    }
+
+    function loop(ts) {
+      if (!isHeroVisible || document.hidden || prefersReducedMotion) {
+        rafId = null;
+        return;
+      }
+      if (startTime === null) startTime = ts;
+      if (lastFrameTime === null) lastFrameTime = ts;
+      const dtSec = Math.min(0.05, Math.max(0, (ts - lastFrameTime) * 0.001));
+      lastFrameTime = ts;
+
+      drawFrame(ts - startTime, dtSec);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function startLoop() {
+      if (prefersReducedMotion || rafId !== null || !isHeroVisible || document.hidden) return;
+      lastFrameTime = null;
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    resizeCanvas();
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => resizeCanvas());
+      ro.observe(heroEl);
+    } else {
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+    }
+
+    if (isFinePointer && !prefersReducedMotion) {
+      heroEl.addEventListener(
+        'mousemove',
+        (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          targetMouseX = (e.clientX - rect.left) / rect.width - 0.5;
+          targetMouseY = (e.clientY - rect.top) / rect.height - 0.5;
+        },
+        { passive: true }
+      );
+      heroEl.addEventListener('mouseleave', () => {
+        targetMouseX = 0;
+        targetMouseY = 0;
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isHeroVisible = entry.isIntersecting;
+            heroEl.classList.toggle('hero--offscreen', !isHeroVisible);
+            if (isHeroVisible) {
+              startLoop();
+            } else {
+              stopLoop();
+            }
+          });
+        },
+        { threshold: 0.01 }
+      );
+      heroObserver.observe(heroEl);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isHeroVisible) {
+        startLoop();
+      }
+    });
+
+    if (prefersReducedMotion) {
+      drawFrame(1400, 0);
+    } else {
+      startLoop();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. HEADER SCROLL STATE, SUNLIGHT PROGRESS BAR, MOBILE DRAWER & ACTION BAR
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const header = document.getElementById('site-header');
+    const progressEl = document.getElementById('header-sunlight-progress');
     const mobileBar = document.getElementById('mobile-bar');
     const menuToggle = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('mobile-drawer-close');
 
-    function onScroll() {
+    let scrollRafPending = false;
+
+    function updateScrollChrome() {
+      scrollRafPending = false;
       const y = window.scrollY;
       if (header) header.classList.toggle('is-scrolled', y > 30);
       if (mobileBar) mobileBar.classList.toggle('is-visible', y > 420);
+      if (progressEl) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPct = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressEl.style.transform = `scaleX(${scrollPct.toFixed(4)})`;
+      }
+    }
+
+    function onScroll() {
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      window.requestAnimationFrame(updateScrollChrome);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateScrollChrome();
 
     function setMobileMenu(open) {
       if (!mobileDrawer || !menuToggle) return;
@@ -636,59 +1011,530 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. HERO CHAPTER SWITCHER & SUBTLE DESKTOP PARALLAX
+     4. LIVING KEEPSAKE PRINTS 3D STACK, SWIPE, TILT & SCROLL PARTING
      ------------------------------------------------------------------------ */
   function initHero() {
-    const chapterBtns = document.querySelectorAll('[data-hero-chapter]');
-    const primaryImgs = document.querySelectorAll('[data-hero-primary]');
-    const secondaryImgs = document.querySelectorAll('[data-hero-secondary]');
-    const captionEl = document.getElementById('hero-primary-caption');
+    const heroEl = document.getElementById('hero');
+    const stage = document.getElementById('keepsake-stage');
+    const atmosphereCanvas = document.getElementById('sunlit-atmosphere-canvas');
+    const cards = Array.from(document.querySelectorAll('.keepsake-card[data-keepsake-index]'));
+    const peekBtn = document.getElementById('keepsake-peek');
+    const prevBtn = document.getElementById('keepsake-prev');
+    const flipBtn = document.getElementById('keepsake-flip');
+    const scatterBtn = document.getElementById('keepsake-scatter');
+    const chaptersWrap = document.getElementById('hero-chapters');
+    const chapterBtns = Array.from(document.querySelectorAll('[data-hero-chapter]'));
+    const liveStatus = document.getElementById('keepsake-live-status');
+    const controlsWrap = document.querySelector('.keepsake-controls');
 
-    function setChapter(idx) {
-      activeHeroChapter = idx;
+    if (!stage || cards.length === 0) return;
+
+    const total = cards.length;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    let isScattered = false;
+    let userInteracted = false;
+    let isPointerInsideHeroControls = false;
+    let justDraggedUntil = 0;
+    const sheenTimers = new Map();
+
+    function stopAutoAdvancePermanently() {
+      userInteracted = true;
+      if (heroTimer) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      }
+      if (chaptersWrap) {
+        chaptersWrap.classList.remove('is-auto', 'is-paused');
+      }
+    }
+
+    function setScattered(nextState) {
+      isScattered = Boolean(nextState);
+      stage.classList.toggle('is-scattered', isScattered);
+      if (scatterBtn) {
+        scatterBtn.setAttribute('aria-pressed', String(isScattered));
+        scatterBtn.textContent = isScattered ? 'Gather Stack' : 'Scatter Prints';
+      }
+    }
+
+    function triggerSheenSweep(cardEl) {
+      if (!cardEl || prefersReducedMotion) return;
+      const existing = sheenTimers.get(cardEl);
+      if (existing) window.clearTimeout(existing);
+
+      cardEl.classList.remove('is-sheen-sweeping');
+      // Force clean reflow so CSS keyframe replays reliably
+      void cardEl.offsetWidth;
+      cardEl.classList.add('is-sheen-sweeping');
+
+      const timer = window.setTimeout(() => {
+        cardEl.classList.remove('is-sheen-sweeping');
+        sheenTimers.delete(cardEl);
+      }, 980);
+      sheenTimers.set(cardEl, timer);
+    }
+
+    function setActivePrint(index, { userTriggered = false, sweep = true } = {}) {
+      const normalized = ((index % total) + total) % total;
+      activeHeroChapter = normalized;
+
+      if (userTriggered) {
+        stopAutoAdvancePermanently();
+      }
+
+      cards.forEach((card) => {
+        const cardIndex = Number(card.getAttribute('data-keepsake-index'));
+        const raw = (cardIndex - normalized + total) % total;
+        const rel = raw <= 2 ? raw : raw - total;
+        const isActive = rel === 0;
+
+        card.dataset.slot = String(rel);
+        card.classList.toggle('is-active', isActive);
+
+        if (!isActive) {
+          card.classList.remove('is-tilting');
+          const pLayer = card.querySelector('.keepsake-card__parallax');
+          if (pLayer) {
+            pLayer.style.setProperty('--tilt-x', '0deg');
+            pLayer.style.setProperty('--tilt-y', '0deg');
+          }
+        }
+
+        const media = card.querySelector('.keepsake-card__media');
+        const info = HERO_KEEPSAKE_PRINTS[cardIndex];
+        if (media && info) {
+          media.setAttribute(
+            'aria-label',
+            isActive
+              ? `View ${info.caption} in full archival viewer`
+              : `Bring print ${String(cardIndex + 1).padStart(2, '0')} to front: ${info.caption}`
+          );
+        }
+      });
+
       chapterBtns.forEach((btn, i) => {
-        const active = i === idx;
+        const active = i === normalized;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
       });
-      primaryImgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
-      secondaryImgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
-      if (captionEl && HERO_CHAPTERS[idx]) {
-        captionEl.textContent = HERO_CHAPTERS[idx].caption;
+
+      // Restart chapter progress bar smoothly during auto-advance
+      if (!userInteracted && chaptersWrap && chaptersWrap.classList.contains('is-auto')) {
+        chaptersWrap.classList.remove('is-auto');
+        void chaptersWrap.offsetWidth;
+        chaptersWrap.classList.add('is-auto');
       }
+
+      const activeCard = cards[normalized];
+      if (sweep && activeCard) {
+        triggerSheenSweep(activeCard);
+      }
+
+      if (liveStatus && HERO_KEEPSAKE_PRINTS[normalized]) {
+        const item = HERO_KEEPSAKE_PRINTS[normalized];
+        liveStatus.textContent = `Showing keepsake print ${normalized + 1} of ${total}: ${item.caption}, ${item.location}.`;
+      }
+
+      updateScrollParallax();
     }
 
+    // Card click & keyboard interactions
+    cards.forEach((card) => {
+      const idx = Number(card.getAttribute('data-keepsake-index'));
+      const media = card.querySelector('.keepsake-card__media');
+      const expandBtn = card.querySelector('[data-keepsake-expand]');
+
+      if (expandBtn) {
+        expandBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopAutoAdvancePermanently();
+          openLightbox(HERO_LIGHTBOX_LIST, idx);
+        });
+      }
+
+      function handleCardActivate() {
+        if (Date.now() < justDraggedUntil) return;
+        if (isScattered || idx !== activeHeroChapter) {
+          setScattered(false);
+          setActivePrint(idx, { userTriggered: true });
+        } else {
+          stopAutoAdvancePermanently();
+          openLightbox(HERO_LIGHTBOX_LIST, idx);
+        }
+      }
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-keepsake-expand]')) return;
+        handleCardActivate();
+      });
+
+      if (media) {
+        media.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleCardActivate();
+          }
+        });
+      }
+    });
+
+    // Tucked 6th mini studio proof opens archival lightbox directly
+    if (peekBtn) {
+      peekBtn.addEventListener('click', () => {
+        stopAutoAdvancePermanently();
+        openLightbox(HERO_LIGHTBOX_LIST, HERO_KEEPSAKE_PRINTS.length);
+      });
+    }
+
+    // Micro-controls bar
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        setScattered(false);
+        setActivePrint(activeHeroChapter - 1, { userTriggered: true });
+      });
+    }
+
+    if (flipBtn) {
+      flipBtn.addEventListener('click', () => {
+        setScattered(false);
+        setActivePrint(activeHeroChapter + 1, { userTriggered: true });
+      });
+    }
+
+    if (scatterBtn) {
+      scatterBtn.addEventListener('click', () => {
+        stopAutoAdvancePermanently();
+        setScattered(!isScattered);
+      });
+    }
+
+    // Synced 5-chapter tab selector
     chapterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-hero-chapter'));
-        setChapter(idx);
-        if (heroTimer) {
-          window.clearInterval(heroTimer);
-          heroTimer = null;
-        }
+        setScattered(false);
+        setActivePrint(idx, { userTriggered: true });
       });
     });
 
-    if (!prefersReducedMotion) {
-      heroTimer = window.setInterval(() => {
-        setChapter((activeHeroChapter + 1) % HERO_CHAPTERS.length);
-      }, 6500);
-
-      // Gentle magnetic depth parallax on desktop pointer move
-      const stage = document.getElementById('hero-parallax-stage');
-      const secondaryCard = document.getElementById('hero-secondary-card');
-      if (stage && secondaryCard && window.matchMedia('(pointer: fine)').matches) {
-        stage.addEventListener('mousemove', (e) => {
-          const rect = stage.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / rect.width - 0.5;
-          const relY = (e.clientY - rect.top) / rect.height - 0.5;
-          secondaryCard.style.transform = `translate3d(${(relX * -14).toFixed(1)}px, ${(relY * -12).toFixed(1)}px, 0)`;
-        });
-        stage.addEventListener('mouseleave', () => {
-          secondaryCard.style.transform = 'translate3d(0, 0, 0)';
-        });
+    // Keyboard ArrowLeft / ArrowRight navigation inside stage & chapters
+    function handleArrowKeys(e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setScattered(false);
+        setActivePrint(activeHeroChapter + 1, { userTriggered: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setScattered(false);
+        setActivePrint(activeHeroChapter - 1, { userTriggered: true });
       }
     }
+
+    stage.addEventListener('keydown', handleArrowKeys);
+    if (chaptersWrap) chaptersWrap.addEventListener('keydown', handleArrowKeys);
+
+    // Touch horizontal swipe ergonomics (touch-action: pan-y preserves vertical scroll!)
+    let touchActive = false;
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
+    let lastDx = 0;
+    let swipeIntent = null; // 'horizontal' | 'vertical' | null
+
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchActive = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startT = performance.now();
+        lastDx = 0;
+        swipeIntent = null;
+      },
+      { passive: true }
+    );
+
+    stage.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!touchActive || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        lastDx = dx;
+
+        if (swipeIntent === null && Math.hypot(dx, dy) > 10) {
+          swipeIntent = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'horizontal' : 'vertical';
+          if (swipeIntent === 'horizontal') {
+            stage.classList.add('is-dragging');
+          }
+        }
+
+        if (swipeIntent === 'horizontal') {
+          const activeCard = cards[activeHeroChapter];
+          if (activeCard) {
+            const clampedX = Math.max(-48, Math.min(48, dx * 0.35));
+            const clampedRot = Math.max(-5, Math.min(5, dx * 0.04));
+            activeCard.style.setProperty('--drag-x', `${clampedX.toFixed(1)}px`);
+            activeCard.style.setProperty('--drag-rot', `${clampedRot.toFixed(2)}deg`);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    function finishTouchSwipe() {
+      if (!touchActive) return;
+      touchActive = false;
+      stage.classList.remove('is-dragging');
+
+      const activeCard = cards[activeHeroChapter];
+      if (activeCard) {
+        activeCard.style.setProperty('--drag-x', '0px');
+        activeCard.style.setProperty('--drag-rot', '0deg');
+      }
+
+      if (swipeIntent === 'horizontal') {
+        const dt = Math.max(1, performance.now() - startT);
+        const velocity = Math.abs(lastDx) / dt;
+        justDraggedUntil = Date.now() + 260;
+
+        if (Math.abs(lastDx) > 42 || velocity > 0.35) {
+          setScattered(false);
+          if (lastDx < 0) {
+            setActivePrint(activeHeroChapter + 1, { userTriggered: true });
+          } else {
+            setActivePrint(activeHeroChapter - 1, { userTriggered: true });
+          }
+        }
+      }
+      swipeIntent = null;
+    }
+
+    stage.addEventListener('touchend', finishTouchSwipe, { passive: true });
+    stage.addEventListener('touchcancel', finishTouchSwipe, { passive: true });
+
+    // Desktop Fine-Pointer 3D Tilt, Sheen & Background Parallax
+    if (isFinePointer && !prefersReducedMotion) {
+      let tiltTargetX = 0;
+      let tiltTargetY = 0;
+      let tiltCurrX = 0;
+      let tiltCurrY = 0;
+      let tiltHovered = false;
+      let tiltRaf = null;
+
+      function updateTiltFrame() {
+        tiltCurrX += (tiltTargetX - tiltCurrX) * 0.09;
+        tiltCurrY += (tiltTargetY - tiltCurrY) * 0.09;
+
+        cards.forEach((card) => {
+          const slot = Number(card.dataset.slot || 0);
+          const pLayer = card.querySelector('.keepsake-card__parallax');
+          if (!pLayer) return;
+
+          if (slot === 0 && !isScattered) {
+            const rx = -tiltCurrY * 4.8;
+            const ry = tiltCurrX * 6.2;
+            pLayer.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`);
+            pLayer.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`);
+            pLayer.style.setProperty('--mouse-x', '0px');
+            pLayer.style.setProperty('--mouse-y', '0px');
+
+            const sheen = card.querySelector('.keepsake-card__sheen');
+            if (sheen && tiltHovered) {
+              sheen.style.setProperty('--sheen-x', `${(tiltCurrX * 55).toFixed(1)}%`);
+              sheen.style.setProperty('--sheen-y', `${(tiltCurrY * 20).toFixed(1)}%`);
+            }
+          } else {
+            const depthMult = Math.abs(slot) === 1 ? 1 : 1.55;
+            pLayer.style.setProperty('--tilt-x', '0deg');
+            pLayer.style.setProperty('--tilt-y', '0deg');
+            pLayer.style.setProperty('--mouse-x', `${(tiltCurrX * -8 * depthMult).toFixed(1)}px`);
+            pLayer.style.setProperty('--mouse-y', `${(tiltCurrY * -6 * depthMult).toFixed(1)}px`);
+          }
+        });
+
+        const settled =
+          !tiltHovered && Math.abs(tiltCurrX) < 0.004 && Math.abs(tiltCurrY) < 0.004;
+        if (settled) {
+          tiltCurrX = 0;
+          tiltCurrY = 0;
+          cards.forEach((card) => {
+            card.classList.remove('is-tilting');
+            const pLayer = card.querySelector('.keepsake-card__parallax');
+            if (pLayer) {
+              pLayer.style.setProperty('--tilt-x', '0deg');
+              pLayer.style.setProperty('--tilt-y', '0deg');
+              pLayer.style.setProperty('--mouse-x', '0px');
+              pLayer.style.setProperty('--mouse-y', '0px');
+            }
+          });
+          tiltRaf = null;
+        } else {
+          tiltRaf = window.requestAnimationFrame(updateTiltFrame);
+        }
+      }
+
+      stage.addEventListener(
+        'mousemove',
+        (e) => {
+          const rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          tiltHovered = true;
+          tiltTargetX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          tiltTargetY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          const activeCard = cards[activeHeroChapter];
+          if (activeCard && !isScattered) {
+            activeCard.classList.add('is-tilting');
+          }
+          if (tiltRaf === null) {
+            tiltRaf = window.requestAnimationFrame(updateTiltFrame);
+          }
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener('mouseleave', () => {
+        tiltHovered = false;
+        tiltTargetX = 0;
+        tiltTargetY = 0;
+        const activeCard = cards[activeHeroChapter];
+        if (activeCard) activeCard.classList.remove('is-tilting');
+        if (tiltRaf === null) {
+          tiltRaf = window.requestAnimationFrame(updateTiltFrame);
+        }
+      });
+    }
+
+    // Layer 4: Scroll-Driven Parallax Parting (Hero -> 35mm Filmstrip)
+    const DESKTOP_PARTING = {
+      0: { x: 0, y: -24, rot: -2 },
+      1: { x: 36, y: -46, rot: 5 },
+      '-1': { x: -34, y: -42, rot: -5 },
+      2: { x: 54, y: -66, rot: 7.5 },
+      '-2': { x: -50, y: -60, rot: -7.5 },
+    };
+
+    const MOBILE_PARTING = {
+      0: { x: 0, y: -16, rot: -1.5 },
+      1: { x: 14, y: -28, rot: 3 },
+      '-1': { x: -14, y: -26, rot: -3 },
+      2: { x: 20, y: -38, rot: 4.5 },
+      '-2': { x: -20, y: -36, rot: -4.5 },
+    };
+
+    let parallaxRafPending = false;
+    let lastPartingP = -1;
+
+    function updateScrollParallax() {
+      parallaxRafPending = false;
+      if (prefersReducedMotion || !heroEl) return;
+
+      const heroHeight = heroEl.offsetHeight || 760;
+      const scrollY = window.scrollY;
+      if (scrollY > heroHeight + 240 && lastPartingP === 1) return;
+
+      const p = Math.min(1, Math.max(0, scrollY / Math.max(320, heroHeight * 0.85)));
+      lastPartingP = p;
+
+      const isDesktop = window.innerWidth >= 980;
+      const table = isDesktop ? DESKTOP_PARTING : MOBILE_PARTING;
+
+      cards.forEach((card) => {
+        const slot = card.dataset.slot || '0';
+        const vec = table[slot] || table[0];
+        const pLayer = card.querySelector('.keepsake-card__parallax');
+        if (!pLayer) return;
+        pLayer.style.setProperty('--px-x', `${(vec.x * p).toFixed(1)}px`);
+        pLayer.style.setProperty('--px-y', `${(vec.y * p).toFixed(1)}px`);
+        pLayer.style.setProperty('--scroll-rot', `${(vec.rot * p).toFixed(2)}deg`);
+      });
+
+      if (peekBtn) {
+        const peekParallax = peekBtn.querySelector('.keepsake-card__parallax');
+        if (peekParallax) {
+          const mult = isDesktop ? 1 : 0.65;
+          peekParallax.style.setProperty('--px-x', `${(-32 * mult * p).toFixed(1)}px`);
+          peekParallax.style.setProperty('--px-y', `${(-52 * mult * p).toFixed(1)}px`);
+          peekParallax.style.setProperty('--scroll-rot', `${(-6 * mult * p).toFixed(2)}deg`);
+        }
+      }
+
+      if (atmosphereCanvas) {
+        atmosphereCanvas.style.transform = `translate3d(0, ${(-p * 18).toFixed(1)}px, 0)`;
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      const scheduleParallax = () => {
+        if (parallaxRafPending) return;
+        parallaxRafPending = true;
+        window.requestAnimationFrame(updateScrollParallax);
+      };
+      window.addEventListener('scroll', scheduleParallax, { passive: true });
+      window.addEventListener('resize', scheduleParallax, { passive: true });
+      updateScrollParallax();
+    }
+
+    // Pause auto-advance while hovering or focused inside hero interactive zone
+    function setAutoPaused(paused) {
+      isPointerInsideHeroControls = paused;
+      if (chaptersWrap && !userInteracted) {
+        chaptersWrap.classList.toggle('is-paused', paused);
+      }
+    }
+
+    [stage, controlsWrap, chaptersWrap].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('mouseenter', () => setAutoPaused(true));
+      el.addEventListener('mouseleave', () => setAutoPaused(false));
+      el.addEventListener('focusin', () => setAutoPaused(true));
+      el.addEventListener('focusout', () => setAutoPaused(false));
+    });
+
+    // Initial arrival golden-hour optical light-leak sweep on Print 01
+    if (!prefersReducedMotion) {
+      window.setTimeout(() => {
+        if (activeHeroChapter === 0 && cards[0]) {
+          triggerSheenSweep(cards[0]);
+        }
+      }, 540);
+
+      // Gentle 7200ms auto-advance (pauses on hover/focus/lightbox/scatter/offscreen)
+      heroTimer = window.setInterval(() => {
+        const lightboxOpen = Boolean(lightboxEl && lightboxEl.classList.contains('is-open'));
+        const heroOffscreen = Boolean(heroEl && heroEl.classList.contains('hero--offscreen'));
+        if (userInteracted || isScattered || isPointerInsideHeroControls || lightboxOpen || heroOffscreen || document.hidden) {
+          return;
+        }
+        setActivePrint(activeHeroChapter + 1, { userTriggered: false, sweep: true });
+      }, 7200);
+    } else if (chaptersWrap) {
+      chaptersWrap.classList.remove('is-auto');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4B. SUBTLE MAGNETIC HOVER PULL ON HERO CTAS (DESKTOP FINE POINTER ONLY)
+     ------------------------------------------------------------------------ */
+  function initMagneticHeroButtons() {
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    const buttons = document.querySelectorAll('[data-magnetic-btn]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const dy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        btn.classList.add('is-magnetized');
+        btn.style.transform = `translate3d(${(dx * 5.5).toFixed(2)}px, ${(dy * 3.8).toFixed(2)}px, 0)`;
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.classList.remove('is-magnetized');
+        btn.style.transform = '';
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1523,9 +2369,11 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     initGrainCanvas();
-    initApertureCurtain();
+    initInstantArrivalReveal();
+    initSunlitAtmosphere();
     initNavigation();
     initHero();
+    initMagneticHeroButtons();
     initFilmstrip();
     renderPortfolioGrid();
     initLightbox();

@@ -35,8 +35,29 @@
   <link rel="stylesheet" href="./styles/main.css" />
   <noscript>
     <style>
-      .aperture-curtain { display: none !important; }
-      .hero__title-inner, .reveal { opacity: 1 !important; transform: none !important; }
+      .hero__title-inner,
+      .hero__copy .eyebrow,
+      .hero__subtitle,
+      .hero__actions,
+      .keepsake-controls,
+      .keepsake-hint,
+      .hero-chapters,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-flourish__main,
+      .hero-flourish__echo {
+        stroke-dashoffset: 0 !important;
+      }
+      .hero-flourish__spark {
+        opacity: 0.9 !important;
+        transform: scale(1) !important;
+      }
+      .keepsake-card,
+      .keepsake-peek {
+        opacity: 1 !important;
+      }
     </style>
   </noscript>
 
@@ -84,21 +105,6 @@
   <!-- Subtle Organic Film Grain Canvas -->
   <canvas id="ambient-grain-canvas" class="ambient-grain-canvas" aria-hidden="true"></canvas>
 
-  <!-- Opening Sunlit Aperture Curtain (fast, click-to-skip, reduced-motion aware) -->
-  <div id="aperture-curtain" class="aperture-curtain" role="presentation" aria-hidden="true">
-    <div class="aperture-curtain__glow"></div>
-    <div class="aperture-curtain__center">
-      <svg class="aperture-curtain__iris" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
-        <circle cx="32" cy="32" r="28" opacity="0.45" />
-        <circle cx="32" cy="32" r="19" />
-        <path d="M32 4 L40 20 M60 32 L44 40 M32 60 L24 44 M4 32 L20 24" opacity="0.65" />
-        <path d="M12 12 L27 21 M52 12 L43 27 M52 52 L37 43 M12 52 L21 37" opacity="0.45" />
-      </svg>
-      <p class="aperture-curtain__wordmark">Moments by Maddy</p>
-      <p class="aperture-curtain__sub">Fleeting Memories, but Moments that Last</p>
-    </div>
-  </div>
-
   <!-- Site Header -->
   <header id="site-header" class="site-header">
     <div class="container site-header__inner">
@@ -142,6 +148,7 @@
         </button>
       </div>
     </div>
+    <div id="header-sunlight-progress" class="header-sunlight-progress" aria-hidden="true"></div>
   </header>
 
   <!-- Mobile Full-Screen Linen Menu Drawer -->
@@ -181,6 +188,7 @@
          ==================================================================== -->
     <section id="hero" class="hero">
       <div class="hero__wainscoting" aria-hidden="true"></div>
+      <canvas id="sunlit-atmosphere-canvas" class="sunlit-atmosphere-canvas" aria-hidden="true"></canvas>
 
       <div class="container">
         <div class="hero__grid">
@@ -189,7 +197,49 @@
 
             <h1 class="hero__title">
               <span class="hero__title-line"><span class="hero__title-inner">Fleeting Memories,</span></span>
-              <span class="hero__title-line"><span class="hero__title-inner">but <em>Moments</em></span></span>
+              <span class="hero__title-line hero__title-line--accent">
+                <span class="hero__title-inner">
+                  but
+                  <span class="hero__accent-word">
+                    <em>Moments</em>
+                    <svg
+                      class="hero-flourish"
+                      viewBox="0 0 240 28"
+                      fill="none"
+                      aria-hidden="true"
+                      preserveAspectRatio="none"
+                    >
+                      <!-- Primary warm bronze calligraphy underline -->
+                      <path
+                        class="hero-flourish__main"
+                        d="M6 19.5C48 11.2 118 8.4 186 12.6C205 13.8 220 15.4 228 13.2"
+                        pathLength="1"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                      />
+                      <!-- Whisper-thin blush echo accent -->
+                      <path
+                        class="hero-flourish__echo"
+                        d="M36 23.2C88 18.2 148 16.8 202 19.2"
+                        pathLength="1"
+                        stroke="var(--accent-blush)"
+                        stroke-width="1.25"
+                        stroke-linecap="round"
+                      />
+                      <!-- Delicate 4-point morning-sun sparkle at trailing tip -->
+                      <g transform="translate(231 8)">
+                        <g class="hero-flourish__spark">
+                          <path
+                            d="M0 -5.5L1.1 -1.1L5.5 0L1.1 1.1L0 5.5L-1.1 1.1L-5.5 0L-1.1 -1.1Z"
+                            fill="currentColor"
+                          />
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+              </span>
               <span class="hero__title-line"><span class="hero__title-inner">that Last.</span></span>
             </h1>
 
@@ -198,119 +248,408 @@
             </p>
 
             <div class="hero__actions">
-              <button type="button" id="btn-hero-book" class="btn btn--primary" data-open-booking>
+              <button
+                type="button"
+                id="btn-hero-book"
+                class="btn btn--primary"
+                data-open-booking
+                data-magnetic-btn
+              >
                 Check Open Dates <span class="btn__arrow" aria-hidden="true">&rarr;</span>
               </button>
-              <a href="#portfolio" id="btn-hero-explore" class="btn btn--secondary">
+              <a
+                href="#portfolio"
+                id="btn-hero-explore"
+                class="btn btn--secondary"
+                data-magnetic-btn
+              >
                 See the Work
               </a>
             </div>
-
-            <!-- Interactive Hero Chapter Switcher -->
-            <div class="hero-chapters" role="tablist" aria-label="Featured portfolio chapters">
-              <button
-                type="button"
-                id="hero-chapter-0"
-                class="hero-chapter is-active"
-                role="tab"
-                aria-selected="true"
-                data-hero-chapter="0"
-              >
-                <span class="hero-chapter__num">01 / Black &amp; White</span>
-                <span class="hero-chapter__label">Moms In The Frame</span>
-              </button>
-              <button
-                type="button"
-                id="hero-chapter-1"
-                class="hero-chapter"
-                role="tab"
-                aria-selected="false"
-                data-hero-chapter="1"
-              >
-                <span class="hero-chapter__num">02 / Morning Light</span>
-                <span class="hero-chapter__label">Pickering Studio</span>
-              </button>
-              <button
-                type="button"
-                id="hero-chapter-2"
-                class="hero-chapter"
-                role="tab"
-                aria-selected="false"
-                data-hero-chapter="2"
-              >
-                <span class="hero-chapter__num">03 / Lake Ontario</span>
-                <span class="hero-chapter__label">Bluffs At Sunset</span>
-              </button>
-            </div>
           </div>
 
-          <!-- Dual-Depth Editorial Visual Stage -->
-          <div class="hero__stage" id="hero-parallax-stage">
-            <div class="hero-frame-primary">
-              <div class="hero-frame-primary__viewport">
-                <img
-                  src="./assets/images/hero-bw-family.webp"
-                  alt="Film-grain black and white portrait of Maddy smiling nose-to-nose with her son and daughter on a studio bench"
-                  class="hero-frame-primary__img is-active"
-                  width="1000"
-                  height="667"
-                  data-hero-primary="0"
-                  fetchpriority="high"
-                />
-                <img
-                  src="./assets/images/family-couch.webp"
-                  alt="Sunlit all-white Pickering studio family portrait dressed in ivory on a cream bouclé couch"
-                  class="hero-frame-primary__img"
-                  width="1000"
-                  height="667"
-                  data-hero-primary="1"
-                  loading="lazy"
-                />
-                <img
-                  src="./assets/images/mat-bluffs-sunset.webp"
-                  alt="Golden-hour maternity shoreline walk at Scarborough Bluffs with expecting parents and their dog"
-                  class="hero-frame-primary__img"
-                  width="1000"
-                  height="667"
-                  data-hero-primary="2"
-                  loading="lazy"
-                />
-              </div>
-              <div id="hero-primary-caption" class="hero-frame-primary__caption">
-                No. 01 &mdash; Maddy &amp; her two kids, nose to nose &middot; 35mm-Style B&amp;W
-              </div>
+          <!-- Interactive 3D Fanned "Living Keepsake Prints" Stage -->
+          <div class="hero__stage-wrap">
+            <div
+              class="keepsake-stage"
+              id="keepsake-stage"
+              aria-label="Interactive keepsake studio prints"
+            >
+              <!-- Tucked 6th Mini Studio Proof (Desktop & Tablet) -->
+              <button
+                type="button"
+                class="keepsake-peek"
+                id="keepsake-peek"
+                aria-label="View studio proof: Wrapped around your finger in archival lightbox"
+              >
+                <span class="keepsake-card__parallax">
+                  <span class="keepsake-card__float">
+                    <span class="keepsake-peek__paper">
+                      <span class="keepsake-peek__media">
+                        <img
+                          src="./assets/images/detail-hand-ring.webp"
+                          alt="Close-up of a newborn baby's tiny hand gently holding a parent's finger"
+                          width="1000"
+                          height="1400"
+                          style="object-position: 50% 44%;"
+                          decoding="async"
+                        />
+                      </span>
+                      <span class="keepsake-peek__stamp">Proof &middot; Macro</span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Print 01: Maddy & her two kids, nose to nose -->
+              <article
+                class="keepsake-card keepsake-card--landscape is-active"
+                data-keepsake-index="0"
+                data-slot="0"
+                aria-label="Keepsake print 01: Maddy and her two kids, nose to nose"
+              >
+                <div class="keepsake-card__parallax">
+                  <div class="keepsake-card__float">
+                    <div class="keepsake-card__paper">
+                      <div
+                        class="keepsake-card__media"
+                        role="button"
+                        tabindex="0"
+                        aria-label="View Maddy and her two kids, nose to nose in full archival viewer"
+                      >
+                        <img
+                          src="./assets/images/hero-bw-family.webp"
+                          alt="Film-grain black and white portrait of Maddy smiling nose-to-nose with her son and daughter on a studio bench"
+                          width="1000"
+                          height="667"
+                          style="object-position: 50% 22%;"
+                          fetchpriority="high"
+                          decoding="async"
+                        />
+                        <span class="keepsake-card__sheen" aria-hidden="true"></span>
+                      </div>
+                      <footer class="keepsake-card__footer">
+                        <div class="keepsake-card__meta">
+                          <span class="keepsake-card__caption">Maddy &amp; her two kids, nose to nose</span>
+                          <span class="keepsake-card__stamp">01 &middot; Pickering Studio &middot; 35mm B&amp;W</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="keepsake-card__expand"
+                          data-keepsake-expand="0"
+                          aria-label="Expand print 01 in archival lightbox"
+                        >
+                          <span>Expand</span>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M9.5 2.5H13.5V6.5M13.5 2.5L8.5 7.5M6.5 13.5H2.5V9.5M2.5 13.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Print 02: Morning sun on cream bouclé -->
+              <article
+                class="keepsake-card keepsake-card--landscape"
+                data-keepsake-index="1"
+                data-slot="1"
+                aria-label="Keepsake print 02: Morning sun on cream bouclé"
+              >
+                <div class="keepsake-card__parallax">
+                  <div class="keepsake-card__float">
+                    <div class="keepsake-card__paper">
+                      <div
+                        class="keepsake-card__media"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Bring print 02 to front: Morning sun on cream bouclé"
+                      >
+                        <img
+                          src="./assets/images/family-couch.webp"
+                          alt="Sunlit all-white Pickering studio family portrait dressed in ivory on a cream bouclé couch"
+                          width="1000"
+                          height="667"
+                          style="object-position: 46% 22%;"
+                          decoding="async"
+                        />
+                        <span class="keepsake-card__sheen" aria-hidden="true"></span>
+                      </div>
+                      <footer class="keepsake-card__footer">
+                        <div class="keepsake-card__meta">
+                          <span class="keepsake-card__caption">Morning sun on cream boucl&eacute;</span>
+                          <span class="keepsake-card__stamp">02 &middot; Pickering Studio &middot; Daylight</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="keepsake-card__expand"
+                          data-keepsake-expand="1"
+                          aria-label="Expand print 02 in archival lightbox"
+                        >
+                          <span>Expand</span>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M9.5 2.5H13.5V6.5M13.5 2.5L8.5 7.5M6.5 13.5H2.5V9.5M2.5 13.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Print 03: Cherry blossoms & eight days new -->
+              <article
+                class="keepsake-card keepsake-card--portrait"
+                data-keepsake-index="2"
+                data-slot="2"
+                aria-label="Keepsake print 03: Cherry blossoms and eight days new"
+              >
+                <div class="keepsake-card__parallax">
+                  <div class="keepsake-card__float">
+                    <div class="keepsake-card__paper">
+                      <div
+                        class="keepsake-card__media"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Bring print 03 to front: Cherry blossoms and eight days new"
+                      >
+                        <img
+                          src="./assets/images/nb-cherry-blossom.webp"
+                          alt="Swaddled newborn framed with delicate pink cherry blossom branches on pure white"
+                          width="1000"
+                          height="1400"
+                          style="object-position: 50% 42%;"
+                          decoding="async"
+                        />
+                        <span class="keepsake-card__sheen" aria-hidden="true"></span>
+                      </div>
+                      <footer class="keepsake-card__footer">
+                        <div class="keepsake-card__meta">
+                          <span class="keepsake-card__caption">Cherry blossoms &amp; eight days new</span>
+                          <span class="keepsake-card__stamp">03 &middot; Pickering Studio &middot; Newborn</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="keepsake-card__expand"
+                          data-keepsake-expand="2"
+                          aria-label="Expand print 03 in archival lightbox"
+                        >
+                          <span>Expand</span>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M9.5 2.5H13.5V6.5M13.5 2.5L8.5 7.5M6.5 13.5H2.5V9.5M2.5 13.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Print 04: 30 min to sunset with big brother -->
+              <article
+                class="keepsake-card keepsake-card--landscape"
+                data-keepsake-index="3"
+                data-slot="-2"
+                aria-label="Keepsake print 04: 30 min to sunset with big brother"
+              >
+                <div class="keepsake-card__parallax">
+                  <div class="keepsake-card__float">
+                    <div class="keepsake-card__paper">
+                      <div
+                        class="keepsake-card__media"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Bring print 04 to front: 30 min to sunset with big brother"
+                      >
+                        <img
+                          src="./assets/images/mat-bluffs-sunset.webp"
+                          alt="Golden-hour maternity shoreline walk at Scarborough Bluffs with expecting parents and their dog"
+                          width="1000"
+                          height="667"
+                          style="object-position: 42% 28%;"
+                          decoding="async"
+                        />
+                        <span class="keepsake-card__sheen" aria-hidden="true"></span>
+                      </div>
+                      <footer class="keepsake-card__footer">
+                        <div class="keepsake-card__meta">
+                          <span class="keepsake-card__caption">30 min to sunset with big brother</span>
+                          <span class="keepsake-card__stamp">04 &middot; Scarborough Bluffs &middot; Golden Hour</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="keepsake-card__expand"
+                          data-keepsake-expand="3"
+                          aria-label="Expand print 04 in archival lightbox"
+                        >
+                          <span>Expand</span>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M9.5 2.5H13.5V6.5M13.5 2.5L8.5 7.5M6.5 13.5H2.5V9.5M2.5 13.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Print 05: Twelve months tall & wooden blocks -->
+              <article
+                class="keepsake-card keepsake-card--portrait"
+                data-keepsake-index="4"
+                data-slot="-1"
+                aria-label="Keepsake print 05: Twelve months tall and wooden blocks"
+              >
+                <div class="keepsake-card__parallax">
+                  <div class="keepsake-card__float">
+                    <div class="keepsake-card__paper">
+                      <div
+                        class="keepsake-card__media"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Bring print 05 to front: Twelve months tall and wooden blocks"
+                      >
+                        <img
+                          src="./assets/images/cake-one-blocks.webp"
+                          alt="Joyful one-year-old in white tulle dress stacking wooden ONE blocks beneath linen bunting"
+                          width="1000"
+                          height="1500"
+                          style="object-position: 50% 34%;"
+                          decoding="async"
+                        />
+                        <span class="keepsake-card__sheen" aria-hidden="true"></span>
+                      </div>
+                      <footer class="keepsake-card__footer">
+                        <div class="keepsake-card__meta">
+                          <span class="keepsake-card__caption">Twelve months tall &amp; wooden blocks</span>
+                          <span class="keepsake-card__stamp">05 &middot; Pickering Studio &middot; First Year</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="keepsake-card__expand"
+                          data-keepsake-expand="4"
+                          aria-label="Expand print 05 in archival lightbox"
+                        >
+                          <span>Expand</span>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M9.5 2.5H13.5V6.5M13.5 2.5L8.5 7.5M6.5 13.5H2.5V9.5M2.5 13.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <p id="keepsake-live-status" class="sr-only" aria-live="polite"></p>
             </div>
 
-            <div class="hero-frame-secondary" id="hero-secondary-card">
-              <div class="hero-frame-secondary__viewport">
-                <img
-                  src="./assets/images/detail-hand-ring.webp"
-                  alt="Close-up of a newborn baby's tiny hand gently holding a parent's finger"
-                  class="hero-frame-secondary__img is-active"
-                  width="1000"
-                  height="1400"
-                  data-hero-secondary="0"
-                />
-                <img
-                  src="./assets/images/nb-cherry-blossom.webp"
-                  alt="Swaddled newborn framed with delicate pink cherry blossom branches on pure white"
-                  class="hero-frame-secondary__img"
-                  width="1000"
-                  height="1400"
-                  data-hero-secondary="1"
-                  loading="lazy"
-                />
-                <img
-                  src="./assets/images/mat-beach-bouquet.webp"
-                  alt="Expecting mother in ribbed white dress holding wildflower bouquet at sunset on Lake Ontario"
-                  class="hero-frame-secondary__img"
-                  width="1000"
-                  height="1500"
-                  data-hero-secondary="2"
-                  loading="lazy"
-                />
-              </div>
+            <!-- Tactile Micro-Controls Bar -->
+            <div class="keepsake-controls" aria-label="Keepsake print controls">
+              <button
+                type="button"
+                id="keepsake-prev"
+                class="keepsake-ctrl-icon"
+                aria-label="Previous keepsake print"
+              >
+                &larr;
+              </button>
+              <button
+                type="button"
+                id="keepsake-flip"
+                class="keepsake-ctrl-pill keepsake-ctrl-pill--primary"
+              >
+                <span>Flip Memory</span>
+                <span class="keepsake-ctrl-pill__arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <button
+                type="button"
+                id="keepsake-scatter"
+                class="keepsake-ctrl-pill"
+                aria-pressed="false"
+              >
+                Scatter Prints
+              </button>
             </div>
+            <p class="keepsake-hint" aria-hidden="true">
+              <span class="keepsake-hint--desktop">Click any print to bring it forward &middot; Tap front print to expand</span>
+              <span class="keepsake-hint--mobile">Swipe prints or tap any photo</span>
+            </p>
+          </div>
+
+          <!-- Synced 5-Chapter Index (Zero Horizontal Overflow on 390px Mobile) -->
+          <div class="hero-chapters is-auto" id="hero-chapters" role="tablist" aria-label="Featured studio keepsake prints">
+            <button
+              type="button"
+              id="hero-chapter-0"
+              class="hero-chapter is-active"
+              role="tab"
+              aria-selected="true"
+              data-hero-chapter="0"
+            >
+              <span class="hero-chapter__num">01</span>
+              <span class="hero-chapter__label">
+                <span class="label-full">Moms In Frame</span>
+                <span class="label-short">B&amp;W</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              id="hero-chapter-1"
+              class="hero-chapter"
+              role="tab"
+              aria-selected="false"
+              data-hero-chapter="1"
+            >
+              <span class="hero-chapter__num">02</span>
+              <span class="hero-chapter__label">
+                <span class="label-full">Pickering Studio</span>
+                <span class="label-short">Studio</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              id="hero-chapter-2"
+              class="hero-chapter"
+              role="tab"
+              aria-selected="false"
+              data-hero-chapter="2"
+            >
+              <span class="hero-chapter__num">03</span>
+              <span class="hero-chapter__label">
+                <span class="label-full">Cherry Blossoms</span>
+                <span class="label-short">Newborn</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              id="hero-chapter-3"
+              class="hero-chapter"
+              role="tab"
+              aria-selected="false"
+              data-hero-chapter="3"
+            >
+              <span class="hero-chapter__num">04</span>
+              <span class="hero-chapter__label">
+                <span class="label-full">Bluffs Sunset</span>
+                <span class="label-short">Bluffs</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              id="hero-chapter-4"
+              class="hero-chapter"
+              role="tab"
+              aria-selected="false"
+              data-hero-chapter="4"
+            >
+              <span class="hero-chapter__num">05</span>
+              <span class="hero-chapter__label">
+                <span class="label-full">First Birthday</span>
+                <span class="label-short">Cake</span>
+              </span>
+            </button>
           </div>
         </div>
 
